@@ -15,9 +15,14 @@ export interface User {
     | "FAMILY_ADMIN";
 }
 
+function getApiBase(): string {
+  const raw = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+  return raw.replace(/\/+$/, "");
+}
+
 /** Get the currently authenticated user */
 export async function getMe(): Promise<User> {
-  const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+  const apiBase = getApiBase();
   const endpoints = ["/api/v1/auth/me", "/api/users/me"];
 
   let lastStatus = 401;
@@ -31,7 +36,12 @@ export async function getMe(): Promise<User> {
     });
 
     if (res.ok) {
-      return res.json();
+      const data = await res.json();
+      return {
+        ...data,
+        name: data.name ?? data.fullName ?? "",
+        avatarUrl: data.avatarUrl || null,
+      };
     }
 
     lastStatus = res.status;
@@ -62,7 +72,6 @@ export async function logout(): Promise<void> {
 
 /** Redirect browser to Spring Boot's Google OAuth2 entry point */
 export function redirectToGoogleLogin(): void {
-  const apiBase =
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+  const apiBase = getApiBase();
   window.location.href = `${apiBase}/oauth2/authorization/google`;
 }

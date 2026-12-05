@@ -4,6 +4,22 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
+    const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+    const apiUrl = rawApiUrl.replace(/\/+$/, "");
+    const wsUrl = apiUrl.replace(/^http/, "ws");
+
+    const connectSources = Array.from(
+      new Set([
+        "'self'",
+        apiUrl,
+        wsUrl,
+        `${wsUrl}/ws/websocket`,
+        "https://carecircleapi.yashn.me",
+        "wss://carecircleapi.yashn.me",
+        "wss://carecircleapi.yashn.me/ws/websocket",
+      ])
+    ).join(" ");
+
     const contentSecurityPolicy = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -13,7 +29,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://lh3.googleusercontent.com",
       "font-src 'self' data:",
-      "connect-src 'self' http://localhost:8080 ws://localhost:8080 ws://localhost:8080/ws/websocket",
+      `connect-src ${connectSources}`,
       "frame-src 'none'",
       "form-action 'self'",
       "upgrade-insecure-requests",
