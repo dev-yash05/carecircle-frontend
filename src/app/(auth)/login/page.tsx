@@ -1,7 +1,9 @@
 "use client";
 
 import { Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { HeartPulse } from "lucide-react";
 import { redirectToGoogleLogin } from "@/lib/api/auth";
 
 function LoginContent() {
@@ -9,21 +11,23 @@ function LoginContent() {
   const from = searchParams.get("from");
 
   return (
-    <div className="glass-card rounded-3xl border border-border/50 p-8 shadow-2xl animate-scale-in">
+    <div className="animate-fade-in rounded-2xl border border-border bg-card p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-none">
       <div className="mb-8 text-center">
-        {/* Animated logo */}
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-transform duration-300 hover:scale-110">
-          C
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground animate-fade-in" style={{ animationDelay: "0.15s" }}>
-          Welcome to CareCircle
+        <Link
+          href="/"
+          className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+        >
+          <HeartPulse className="h-5 w-5" strokeWidth={1.5} />
+        </Link>
+        <h1 className="text-2xl font-medium tracking-tight text-foreground">
+          Sign in to CareCircle
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground animate-fade-in" style={{ animationDelay: "0.25s" }}>
-          Manage your family&apos;s health in one place
+        <p className="mt-2 text-sm text-muted-foreground">
+          Shared medication schedules, vitals, and caregiver handoffs
         </p>
         {from ? (
-          <p className="mt-2 text-xs text-muted-foreground animate-fade-in" style={{ animationDelay: "0.35s" }}>
-            Sign in to return to your page.
+          <p className="mt-2 text-xs text-muted-foreground">
+            Sign in to return to your previous page
           </p>
         ) : null}
       </div>
@@ -31,10 +35,9 @@ function LoginContent() {
       <button
         id="google-sign-in-button"
         onClick={redirectToGoogleLogin}
-        className="flex w-full items-center justify-center gap-3 rounded-2xl border border-border/70 bg-white px-4 py-3.5 text-sm font-semibold text-stone-700 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-[1.01] active:scale-[0.99] dark:bg-stone-800/80 dark:text-stone-200 dark:hover:bg-stone-700/80 animate-fade-in-up"
-        style={{ animationDelay: "0.35s" }}
+        className="flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary active:scale-[0.99]"
       >
-        <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path
             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
             fill="#4285F4"
@@ -55,8 +58,8 @@ function LoginContent() {
         Continue with Google
       </button>
 
-      <p className="mt-6 text-center text-xs text-muted-foreground animate-fade-in" style={{ animationDelay: "0.45s" }}>
-        By signing in you agree to our Terms of Service and Privacy Policy.
+      <p className="mt-6 text-center text-xs text-muted-foreground">
+        By signing in you agree to our Terms of Service and Privacy Policy
       </p>
     </div>
   );
@@ -64,7 +67,11 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="glass-card rounded-3xl border border-border/50 p-8 shadow-2xl h-64 animate-pulse" />}>
+    <Suspense
+      fallback={
+        <div className="h-64 rounded-2xl border border-border bg-card p-8" />
+      }
+    >
       <LoginContent />
     </Suspense>
   );

@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   Activity,
   ArrowRight,
-  BarChart3,
-  CheckCircle2,
+  Check,
   FileText,
   HeartPulse,
   Lock,
@@ -16,484 +14,459 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/* ── Intersection Observer hook ───────────────────────────── */
-function useInView<T extends HTMLElement>(
-  options?: IntersectionObserverInit,
-): [RefObject<T | null>, boolean] {
-  const ref = useRef<T | null>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.unobserve(node);
-        }
-      },
-      { threshold: 0.15, ...options },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [options]);
-
-  return [ref, inView];
-}
-
-/* ── Animated counter ─────────────────────────────────────── */
-function AnimatedCounter({
-  end,
-  suffix = "",
-  duration = 1800,
-  active,
-}: {
-  end: number;
-  suffix?: string;
-  duration?: number;
-  active: boolean;
-}) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (!active) return;
-    let raf: number;
-    const start = performance.now();
-    const step = (now: number) => {
-      const t = Math.min((now - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - t, 3); // easeOutCubic
-      setValue(Math.round(ease * end));
-      if (t < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [active, end, duration]);
-  return (
-    <span>
-      {value}
-      {suffix}
-    </span>
-  );
-}
-
-/* ── Data ─────────────────────────────────────────────────── */
 const coreFeatures = [
   {
-    title: "Medication Tracking",
+    title: "Medication schedule",
     description:
-      "Automated reminders, dosage logging, and adherence insights for every family member.",
+      "Log every dose with timestamps, caregiver attribution, and conflict protection so nothing is given twice.",
     icon: Pill,
-    bullets: ["Smart scheduling", "Dose verification"],
-    gradient: "from-teal-500 to-cyan-400",
+    bullets: ["Scheduled dose timeline", "Duplicate-dose safeguard"],
   },
   {
-    title: "Vital Monitoring",
+    title: "Vitals tracking",
     description:
-      "Track blood pressure, glucose, SpO₂, and temperature trends in real time.",
+      "Record blood pressure, glucose, SpO₂, and temperature with automatic flagging when readings drift out of range.",
     icon: Activity,
-    bullets: ["Anomaly detection", "Trend visualization"],
-    gradient: "from-violet-500 to-purple-400",
+    bullets: ["Out-of-range alerts", "Longitudinal trend charts"],
   },
   {
-    title: "Role-Based Access",
+    title: "Role-scoped access",
     description:
-      "Secure permissions for admins, caregivers, and viewers with scoped controls.",
+      "Separate permissions for family admins, active caregivers, and read-only relatives.",
     icon: ShieldCheck,
-    bullets: ["Family + caregiver roles", "Protected workflows"],
-    gradient: "from-amber-500 to-orange-400",
+    bullets: ["Admin, caregiver, viewer roles", "Organization isolation"],
   },
   {
-    title: "Live Coordination",
+    title: "Live handoffs",
     description:
-      "See updates from every caregiver instantly with timeline-first collaboration.",
+      "See dose confirmations and vital entries appear across every family member's screen in real time.",
     icon: Users,
-    bullets: ["WebSocket sync", "Shared status visibility"],
-    gradient: "from-blue-500 to-indigo-400",
+    bullets: ["WebSocket live feed", "Shared shift visibility"],
   },
   {
-    title: "Audit & Reports",
+    title: "Doctor-ready reports",
     description:
-      "Generate exportable reports and retain clear activity trails for transparency.",
+      "Export clean PDF summaries of recent vitals and medication adherence before clinic visits.",
     icon: FileText,
-    bullets: ["PDF summary exports", "Verification history"],
-    gradient: "from-emerald-500 to-green-400",
+    bullets: ["One-click PDF export", "Full audit trail"],
   },
   {
-    title: "Enterprise Security",
+    title: "Hardened sessions",
     description:
-      "Hardened auth, scoped sessions, and role enforcement across the platform.",
+      "Google OAuth sign-in backed by HttpOnly session cookies and server-enforced access checks.",
     icon: Lock,
-    bullets: ["OAuth + HttpOnly cookies", "Policy-based protection"],
-    gradient: "from-rose-500 to-pink-400",
+    bullets: ["HttpOnly cookie auth", "Zero client token storage"],
   },
 ];
 
 const metricsData = [
-  { end: 500, suffix: "+", label: "Families trusting CareCircle daily" },
-  { end: 24, suffix: "/7", label: "Real-time status updates" },
-  { end: 100, suffix: "%", label: "Secure role-based coordination" },
+  { value: "500+", label: "Families coordinating daily care" },
+  { value: "24/7", label: "Live status across caregivers" },
+  { value: "100%", label: "Role-enforced medical records" },
 ];
 
 const trustPoints = [
-  "Shared calendar for medical appointments and reminders",
-  "Encrypted incident messaging for care-team collaboration",
-  "Secure documentation storage for health records",
-  "Exportable monthly care reports for consultations",
+  "Shared medication timeline with clear given, pending, and missed states",
+  "Immediate anomaly banners when a recorded vital crosses clinical thresholds",
+  "Complete audit log showing who logged each dose or note and when",
+  "Exportable care reports ready for geriatricians and specialists",
 ];
 
-/* ── Floating hero icons ──────────────────────────────────── */
-const floatingIcons = [
-  { Icon: HeartPulse, size: 28, top: "15%", left: "8%", delay: "0s", dur: "18s", radius: "60px", opacity: 0.18 },
-  { Icon: Pill, size: 22, top: "70%", left: "12%", delay: "4s", dur: "22s", radius: "50px", opacity: 0.14 },
-  { Icon: Activity, size: 26, top: "25%", right: "10%", delay: "2s", dur: "20s", radius: "70px", opacity: 0.16 },
-  { Icon: ShieldCheck, size: 20, top: "75%", right: "8%", delay: "6s", dur: "24s", radius: "45px", opacity: 0.12 },
-  { Icon: Users, size: 24, top: "50%", left: "5%", delay: "8s", dur: "26s", radius: "55px", opacity: 0.13 },
-  { Icon: FileText, size: 18, top: "40%", right: "5%", delay: "10s", dur: "19s", radius: "40px", opacity: 0.11 },
+const previewDoses = [
+  {
+    time: "08:00",
+    name: "Lisinopril 10 mg",
+    detail: "Given by Maya",
+    status: "Given",
+    dotClass: "bg-emerald-600 dark:bg-emerald-400",
+    badgeClass: "text-emerald-700 bg-emerald-500/12 dark:text-emerald-300",
+  },
+  {
+    time: "13:00",
+    name: "Metformin 500 mg",
+    detail: "With lunch · Due in 25 min",
+    status: "Pending",
+    dotClass: "bg-amber-500",
+    badgeClass: "text-amber-800 bg-amber-500/15 dark:text-amber-300",
+  },
+  {
+    time: "20:00",
+    name: "Atorvastatin 20 mg",
+    detail: "Evening schedule",
+    status: "Scheduled",
+    dotClass: "bg-muted-foreground/40",
+    badgeClass: "text-muted-foreground bg-secondary",
+  },
 ];
 
-/* ── Component ────────────────────────────────────────────── */
 export default function LandingPage() {
-  const [heroRef, heroInView] = useInView<HTMLElement>();
-  const [metricsRef, metricsInView] = useInView<HTMLElement>();
-  const [featuresRef, featuresInView] = useInView<HTMLElement>();
-  const [trustRef, trustInView] = useInView<HTMLElement>();
-  const [ctaRef, ctaInView] = useInView<HTMLElement>();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
-      {/* ── Sticky Navbar ──────────────────────────────────── */}
-      <nav
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "border-b border-border/40 bg-background/80 backdrop-blur-xl shadow-sm"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link href="/" className="inline-flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:scale-110">
-              <HeartPulse className="h-4 w-4" />
-            </div>
-            <span className="text-base font-bold text-foreground tracking-tight">
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Navigation */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <HeartPulse className="h-[18px] w-[18px]" strokeWidth={1.5} />
+            </span>
+            <span className="text-base font-semibold tracking-tight text-foreground">
               CareCircle
             </span>
           </Link>
-          <Button asChild size="sm" className="rounded-xl bg-gradient-to-r from-primary to-primary/80 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all duration-300 hover:scale-[1.03]">
-            <Link href="/login">Get Started</Link>
-          </Button>
-        </div>
-      </nav>
 
-      {/* ── Hero Section ───────────────────────────────────── */}
-      <section
-        ref={heroRef}
-        className="relative flex min-h-screen items-center justify-center hero-gradient pt-16"
-      >
-        {/* Background floating icons */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {floatingIcons.map(({ Icon, size, top, left, right, delay, dur, radius, opacity }, i) => (
-            <div
-              key={i}
-              className="absolute floating-icon text-primary"
-              style={{
-                top,
-                left,
-                right,
-                opacity,
-                animationDelay: delay,
-                ["--orbit-duration" as string]: dur,
-                ["--orbit-radius" as string]: radius,
-              }}
+          <nav className="hidden items-center gap-6 text-sm text-muted-foreground sm:flex">
+            <a href="#coordination" className="transition-colors hover:text-foreground">
+              Capabilities
+            </a>
+            <a href="#handoffs" className="transition-colors hover:text-foreground">
+              Handoffs
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-4">
+            <Link
+              href="/login"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              <Icon style={{ width: size, height: size }} />
-            </div>
-          ))}
-        </div>
-
-        {/* Decorative gradient orbs */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-primary/10 blur-3xl animate-float" />
-          <div className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl animate-float" style={{ animationDelay: "2s" }} />
-          <div className="absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-cyan-400/8 blur-3xl animate-float" style={{ animationDelay: "4s" }} />
-        </div>
-
-        {/* Hero content */}
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <div
-            className={`transition-all duration-700 ${
-              heroInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary backdrop-blur-sm">
-              <HeartPulse className="h-3.5 w-3.5" />
-              Trusted by 500+ families
-            </div>
-
-            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-              Care for the ones{" "}
-              <span className="bg-gradient-to-r from-primary via-violet-500 to-cyan-500 bg-clip-text text-transparent">
-                you love
-              </span>
-              , from anywhere.
-            </h1>
-
-            <p
-              className={`mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg transition-all duration-700 delay-200 ${
-                heroInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-              }`}
-            >
-              Real-time coordination for family caregiving. Keep everyone in the
-              loop with a shared platform designed for health, safety, and
-              happiness.
-            </p>
-
-            <div
-              className={`mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center transition-all duration-700 delay-[400ms] ${
-                heroInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-              }`}
-            >
-              <Button
-                asChild
-                size="lg"
-                className="h-13 min-w-56 rounded-2xl bg-gradient-to-r from-primary to-primary/80 text-base font-semibold shadow-xl shadow-primary/25 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/35 hover:scale-[1.03] active:scale-[0.98]"
-              >
-                <Link href="/login">
-                  Get Started with Google
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <span className="text-sm text-muted-foreground">
-                Free for families · No credit card
-              </span>
-            </div>
+              Sign in
+            </Link>
+            <Button asChild size="sm">
+              <Link href="/login">Get started</Link>
+            </Button>
           </div>
         </div>
+      </header>
 
-        {/* Scroll hint */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-muted-foreground/50">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
-        </div>
-      </section>
+      <main>
+        {/* Asymmetric Split Hero */}
+        <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:pb-24 lg:pt-20">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Copy & Actions */}
+            <div className="animate-fade-in lg:col-span-6">
+              <h1 className="font-serif-display text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[56px]">
+                Coordinate family care without the guesswork
+              </h1>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Track daily medications, vitals, and caregiver handoffs in one
+                shared workspace built for families looking after someone at home.
+              </p>
 
-      {/* ── Metrics Bar ────────────────────────────────────── */}
-      <section
-        ref={metricsRef}
-        className="relative z-10 -mt-8 mx-4 sm:mx-6"
-      >
-        <div className="mx-auto max-w-4xl rounded-2xl border border-border/50 bg-card/80 p-6 shadow-xl backdrop-blur-lg sm:p-8">
-          <div className="grid grid-cols-3 divide-x divide-border/60">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg">
+                  <Link href="/login">
+                    Continue with Google
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <a href="#coordination">See how it works</a>
+                </Button>
+              </div>
+
+              <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                <span>Trusted by 500+ families · Free for home care</span>
+              </p>
+            </div>
+
+            {/* Right: Live Product Workspace Preview */}
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_8px_24px_rgba(0,0,0,0.05)] dark:shadow-none sm:p-6">
+                {/* Preview header */}
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12 text-sm font-medium text-primary">
+                      EV
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-foreground">Eleanor Vance</p>
+                      <p className="font-mono-meta text-xs text-muted-foreground">
+                        78 yrs · Blood group O+
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                    Live care log
+                  </span>
+                </div>
+
+                {/* Preview: Today's medication schedule */}
+                <div className="mt-5">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-medium text-muted-foreground">
+                      Today&apos;s medications
+                    </p>
+                    <p className="font-mono-meta text-xs text-muted-foreground">
+                      1 of 3 given
+                    </p>
+                  </div>
+
+                  <div className="mt-3 space-y-2">
+                    {previewDoses.map((dose) => (
+                      <div
+                        key={dose.time}
+                        className="flex items-center justify-between rounded-lg border border-border bg-background/60 px-3.5 py-2.5"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${dose.dotClass}`}
+                            aria-hidden="true"
+                          />
+                          <span className="font-mono-meta text-xs text-muted-foreground">
+                            {dose.time}
+                          </span>
+                          <div>
+                            <p className="text-sm font-medium text-foreground">
+                              {dose.name}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{dose.detail}</p>
+                          </div>
+                        </div>
+                        <span
+                          className={`rounded-md px-2 py-0.5 text-xs font-medium ${dose.badgeClass}`}
+                        >
+                          {dose.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Preview: Latest vitals strip */}
+                <div className="mt-5 rounded-lg border border-border bg-secondary/50 p-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      Latest vitals
+                    </span>
+                    <span className="font-mono-meta text-xs text-muted-foreground">
+                      Logged 11:40
+                    </span>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-3 gap-3 border-t border-border pt-2.5">
+                    <div>
+                      <p className="text-xs text-muted-foreground">Blood pressure</p>
+                      <p className="font-mono-meta mt-0.5 text-sm font-medium text-foreground">
+                        124/78
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">SpO₂</p>
+                      <p className="font-mono-meta mt-0.5 text-sm font-medium text-foreground">
+                        98%
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Heart rate</p>
+                      <p className="font-mono-meta mt-0.5 text-sm font-medium text-foreground">
+                        72 bpm
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Quiet Metrics Strip */}
+        <section className="border-y border-border bg-card">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-border px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
             {metricsData.map((m) => (
-              <div key={m.label} className="px-2 text-center sm:px-4">
-                <p className="text-2xl font-extrabold text-primary sm:text-4xl">
-                  <AnimatedCounter
-                    end={m.end}
-                    suffix={m.suffix}
-                    active={metricsInView}
-                  />
+              <div key={m.label} className="py-6 sm:px-6 sm:py-8 first:sm:pl-0 last:sm:pr-0">
+                <p className="font-mono-meta text-2xl font-medium text-foreground sm:text-3xl">
+                  {m.value}
                 </p>
-                <p className="mt-1 text-[10px] text-muted-foreground sm:text-xs leading-snug">
-                  {m.label}
-                </p>
+                <p className="mt-1 text-sm text-muted-foreground">{m.label}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Features Grid ──────────────────────────────────── */}
-      <section
-        ref={featuresRef}
-        className="mx-auto mt-20 max-w-6xl px-4 sm:px-6 lg:mt-28"
-      >
-        <div
-          className={`text-center transition-all duration-700 ${
-            featuresInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Full-Spectrum{" "}
-            <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">
-              Care Coordination
-            </span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-            A comprehensive suite of tools designed to handle every detail of
-            your loved one&apos;s health and daily routine.
-          </p>
-        </div>
+        {/* Capabilities Grid */}
+        <section id="coordination" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+              Everything needed for daily care
+            </h2>
+            <p className="mt-3 text-base text-muted-foreground">
+              Built around the routine a family caregiver actually follows:
+              medications, vitals, shift handoffs, and clinic summaries.
+            </p>
+          </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {coreFeatures.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className={`group rounded-2xl border border-border/50 bg-card/60 p-5 backdrop-blur-sm transition-all duration-500 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 hover:border-primary/20 ${
-                  featuresInView
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-10"
-                }`}
-                style={{
-                  transitionDelay: featuresInView ? `${i * 100}ms` : "0ms",
-                }}
-              >
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {coreFeatures.map((item) => {
+              const Icon = item.icon;
+              return (
                 <div
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg transition-transform duration-300 group-hover:scale-110`}
+                  key={item.title}
+                  className="rounded-xl border border-border bg-card p-6 transition-colors duration-150 hover:border-foreground/20"
                 >
-                  <Icon className="h-5 w-5" />
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-muted-foreground">
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="mt-4 text-base font-medium text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                  <ul className="mt-4 space-y-1.5 border-t border-border pt-3">
+                    {item.bullets.map((b) => (
+                      <li
+                        key={b}
+                        className="flex items-center gap-2 text-xs text-muted-foreground"
+                      >
+                        <span
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                          aria-hidden="true"
+                        />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
-                <div className="mt-3 space-y-1.5">
-                  {item.bullets.map((b) => (
-                    <p
-                      key={b}
-                      className="flex items-center gap-2 text-xs text-muted-foreground"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-primary to-primary/60" />
-                      {b}
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Handoffs & Trust Section */}
+        <section id="handoffs" className="border-t border-border bg-card/50">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
+              {/* Left: Realistic Activity & Handoff Log */}
+              <div className="lg:col-span-6">
+                <div className="rounded-xl border border-border bg-card p-6">
+                  <div className="flex items-center justify-between border-b border-border pb-4">
+                    <p className="text-sm font-medium text-foreground">
+                      Recent care log
                     </p>
+                    <span className="font-mono-meta text-xs text-muted-foreground">
+                      Updated 2m ago
+                    </span>
+                  </div>
+
+                  <div className="mt-4 space-y-3">
+                    {[
+                      {
+                        time: "11:42",
+                        event: "Blood pressure recorded (124/78 mmHg)",
+                        actor: "David · Caregiver",
+                        dot: "bg-primary",
+                      },
+                      {
+                        time: "08:05",
+                        event: "Morning Lisinopril 10 mg marked as given",
+                        actor: "Maya · Family admin",
+                        dot: "bg-emerald-600 dark:bg-emerald-400",
+                      },
+                      {
+                        time: "07:30",
+                        event: "Monthly PDF summary exported for Dr. Patel",
+                        actor: "Maya · Family admin",
+                        dot: "bg-muted-foreground/50",
+                      },
+                    ].map((row) => (
+                      <div
+                        key={row.time}
+                        className="flex items-start justify-between gap-4 rounded-lg border border-border bg-background/60 px-3.5 py-3"
+                      >
+                        <div className="flex items-start gap-3">
+                          <span
+                            className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${row.dot}`}
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <p className="text-sm font-medium text-foreground">
+                              {row.event}
+                            </p>
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {row.actor}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="font-mono-meta shrink-0 text-xs text-muted-foreground">
+                          {row.time}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Narrative */}
+              <div className="space-y-5 lg:col-span-6">
+                <h2 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+                  Shared visibility for every caregiver
+                </h2>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  When siblings, spouses, and home aides share care across time
+                  zones, text threads fall behind. CareCircle keeps one accurate
+                  record everyone can trust.
+                </p>
+                <ul className="space-y-3 pt-1">
+                  {trustPoints.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-primary/12 text-primary">
+                        <Check className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </span>
+                      <span className="text-sm leading-relaxed text-muted-foreground">
+                        {item}
+                      </span>
+                    </li>
                   ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ── Trust Section ──────────────────────────────────── */}
-      <section
-        ref={trustRef}
-        className="mx-auto mt-20 max-w-6xl px-4 sm:px-6 lg:mt-28"
-      >
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          {/* Illustration card */}
-          <div
-            className={`relative overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br from-primary/5 via-violet-500/5 to-cyan-400/5 p-8 transition-all duration-700 ${
-              trustInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
-            }`}
-          >
-            <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />
-            <div className="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-violet-500/10 blur-2xl" />
-            <div className="relative flex min-h-[240px] items-center justify-center">
-              <div className="glass-card rounded-2xl border border-border/50 px-8 py-6 text-center shadow-xl">
-                <Users className="mx-auto h-10 w-10 text-primary" />
-                <p className="mt-3 text-base font-bold text-foreground">
-                  Family + Caregiver
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Shared care workspace
-                </p>
+                </ul>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Trust content */}
-          <div
-            className={`space-y-5 transition-all duration-700 delay-200 ${
-              trustInView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
-            }`}
-          >
-            <h2 className="text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">
-              Built for families,{" "}
-              <span className="bg-gradient-to-r from-primary to-cyan-500 bg-clip-text text-transparent">
-                by caregivers
-              </span>
-            </h2>
-            <p className="text-sm text-muted-foreground sm:text-base leading-relaxed">
-              We understand the challenges of remote caregiving because
-              we&apos;ve been there. CareCircle was created to bridge
-              communication gaps, reduce stress, and bring everyone onto one
-              trusted platform.
-            </p>
-            <div className="space-y-3">
-              {trustPoints.map((item, i) => (
-                <div
-                  key={item}
-                  className={`flex items-start gap-3 transition-all duration-500 ${
-                    trustInView
-                      ? "opacity-100 translate-x-0"
-                      : "opacity-0 translate-x-6"
-                  }`}
-                  style={{
-                    transitionDelay: trustInView ? `${300 + i * 120}ms` : "0ms",
-                  }}
-                >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <span className="text-sm text-muted-foreground">{item}</span>
-                </div>
-              ))}
+        {/* Calm CTA Section */}
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-card p-8 sm:flex-row sm:items-center sm:p-10">
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-medium tracking-tight text-foreground">
+                Bring your family onto one care schedule
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Sign in with Google to create your family circle, add a patient
+                profile, and invite caregivers in minutes.
+              </p>
             </div>
+            <Button asChild size="lg" className="shrink-0">
+              <Link href="/login">
+                Continue with Google
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+            </Button>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* ── CTA Section ────────────────────────────────────── */}
-      <section ref={ctaRef} className="mx-auto mt-20 max-w-6xl px-4 sm:px-6 lg:mt-28">
-        <div
-          className={`relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary/90 to-violet-600 p-8 text-center shadow-2xl sm:p-12 transition-all duration-700 ${
-            ctaInView ? "opacity-100 scale-100" : "opacity-0 scale-95"
-          }`}
-        >
-          {/* Decorative elements */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-2xl animate-float" />
-            <div className="absolute -bottom-12 -right-12 h-48 w-48 rounded-full bg-white/8 blur-2xl animate-float" style={{ animationDelay: "3s" }} />
-          </div>
-
-          <div className="relative z-10">
-            <h2 className="text-3xl font-extrabold leading-tight text-primary-foreground sm:text-4xl">
-              Ready to provide better care?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-primary-foreground/80 sm:text-base">
-              Join over 500 families who have found peace of mind with
-              CareCircle. Start your journey today.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <Button
-                asChild
-                size="lg"
-                variant="secondary"
-                className="h-13 min-w-56 rounded-2xl bg-white text-primary font-semibold shadow-xl transition-all duration-300 hover:bg-white/90 hover:shadow-2xl hover:scale-[1.03] active:scale-[0.98]"
-              >
-                <Link href="/login">
-                  Get Started with Google
-                  <BarChart3 className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Footer ─────────────────────────────────────────── */}
-      <footer className="mx-auto mt-16 max-w-6xl px-4 pb-8 sm:px-6">
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 text-xs text-muted-foreground sm:flex-row">
+      {/* Footer */}
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
-            <HeartPulse className="h-3.5 w-3.5 text-primary" />
-            <span>© {new Date().getFullYear()} CareCircle</span>
+            <HeartPulse className="h-3.5 w-3.5 text-primary" strokeWidth={1.5} />
+            <span>CareCircle</span>
+            <span>·</span>
+            <span>{new Date().getFullYear()}</span>
           </div>
           <div className="flex items-center gap-5">
-            <Link href="/login" className="transition-colors hover:text-foreground">Privacy Policy</Link>
-            <Link href="/login" className="transition-colors hover:text-foreground">Terms of Service</Link>
-            <Link href="/login" className="transition-colors hover:text-foreground">Contact Us</Link>
+            <Link href="/login" className="transition-colors hover:text-foreground">
+              Privacy
+            </Link>
+            <Link href="/login" className="transition-colors hover:text-foreground">
+              Terms
+            </Link>
+            <Link href="/login" className="transition-colors hover:text-foreground">
+              Sign in
+            </Link>
           </div>
         </div>
       </footer>
-    </main>
+    </div>
   );
 }

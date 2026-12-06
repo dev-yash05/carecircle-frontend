@@ -9,6 +9,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
+        mono: ["var(--font-mono)", "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -50,24 +55,11 @@ const config: Config = {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 6px)",
       },
       animation: {
-        "fade-in": "fade-in 0.5s ease-out both",
-        "fade-in-up": "fade-in-up 0.6s ease-out both",
-        "slide-in-left": "slide-in-left 0.4s ease-out both",
-        "slide-in-right": "slide-in-right 0.4s ease-out both",
-        "scale-in": "scale-in 0.35s ease-out both",
-        shimmer: "shimmer 2s linear infinite",
-        float: "float 3s ease-in-out infinite",
-        "pulse-soft": "pulse-soft 2s ease-in-out infinite",
-        glow: "glow 2s ease-in-out infinite",
-        orbit: "orbit 20s linear infinite",
-        "gradient-shift": "gradient-shift 12s ease infinite",
-      },
-      backdropBlur: {
-        xs: "2px",
+        "fade-in": "fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

@@ -29,29 +29,31 @@ export function PatientCard({ patient }: { patient: Patient }) {
 
   return (
     <Link href={`/patients/${patient.id}`} className="group block">
-      <Card className="h-full border-border/90 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-[0_12px_26px_hsl(var(--primary)/0.12)]">
-        <CardContent className="space-y-3 p-4 sm:p-5">
+      <Card className="h-full transition-colors duration-150 group-hover:border-foreground/20">
+        <CardContent className="space-y-3 p-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/12 text-base font-semibold text-primary">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-sm font-medium text-primary">
               {initials || "P"}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[1.05rem] font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
+              <p className="truncate text-base font-medium leading-tight text-foreground transition-colors group-hover:text-primary">
                 {patient.name}
               </p>
-              <p className="text-sm text-muted-foreground">{getAge(patient.dateOfBirth)} years</p>
+              <p className="font-mono-meta mt-0.5 text-xs text-muted-foreground">
+                {getAge(patient.dateOfBirth)} years
+              </p>
             </div>
           </div>
 
           {patient.bloodGroup ? (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Droplets className="h-4 w-4 text-primary" />
-              <span>{patient.bloodGroup}</span>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <Droplets className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.5} />
+              <span className="font-mono-meta">{patient.bloodGroup}</span>
             </div>
           ) : null}
 
           {visibleAllergies.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {visibleAllergies.map((allergy) => (
                 <Badge key={allergy} variant="warning">
                   {allergy}

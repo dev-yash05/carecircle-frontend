@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Pill } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -11,7 +12,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useState } from "react";
 
 function formatTime(value: string) {
   const date = new Date(value);
@@ -55,20 +55,22 @@ export function PendingDosesWidget() {
   }
 
   return (
-    <Card className="overflow-hidden">
-      {/* Accent top strip */}
-      <div className="h-1 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400" />
-
-      <CardHeader className="flex flex-row items-center justify-between">
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-500/15">
-            <Pill className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-          </div>
-          <CardTitle className="text-base">Pending doses</CardTitle>
-          {pending.length > 0 ? <Badge variant="warning">{pending.length}</Badge> : null}
+          <Pill className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
+          <CardTitle className="text-base font-medium">Pending doses</CardTitle>
+          {pending.length > 0 ? (
+            <span className="font-mono-meta text-xs text-muted-foreground">
+              {pending.length}
+            </span>
+          ) : null}
         </div>
-        <Link href="/patients" className="text-xs font-medium text-primary hover:underline transition-colors">
-          All patients →
+        <Link
+          href="/patients"
+          className="text-xs font-medium text-primary hover:underline"
+        >
+          All patients
         </Link>
       </CardHeader>
 
@@ -76,13 +78,13 @@ export function PendingDosesWidget() {
         {dashboardQuery.isLoading ? (
           <div className="space-y-2">
             {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-16 rounded-xl" />
+              <Skeleton key={index} className="h-16 rounded-lg" />
             ))}
           </div>
         ) : null}
 
         {dashboardQuery.isError ? (
-          <div className="rounded-xl border border-dashed border-border/60 p-5 text-sm text-muted-foreground">
+          <div className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
             Dashboard summary unavailable.{" "}
             <Link href="/patients" className="text-primary hover:underline">
               Browse patients
@@ -91,42 +93,58 @@ export function PendingDosesWidget() {
         ) : null}
 
         {!dashboardQuery.isLoading && !dashboardQuery.isError && pending.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-emerald-200 bg-emerald-50/50 p-5 text-sm dark:border-emerald-500/20 dark:bg-emerald-500/5">
-            <p className="font-medium text-emerald-700 dark:text-emerald-400">All caught up ✓</p>
-            <p className="mt-1 text-muted-foreground">No pending doses right now</p>
+          <div className="rounded-lg border border-border bg-secondary/40 p-4 text-sm">
+            <p className="font-medium text-foreground">All caught up</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              No pending doses scheduled right now
+            </p>
           </div>
         ) : null}
 
         {!dashboardQuery.isLoading && !dashboardQuery.isError && pending.length > 0 ? (
           <div className="space-y-2">
-            {pending.map((item, i) => (
+            {pending.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-border/60 p-3 transition-all duration-200 hover:bg-accent/50 hover:shadow-sm animate-fade-in"
-                style={{ animationDelay: `${i * 60}ms` }}
+                className="rounded-lg border border-border bg-background/50 p-3 transition-colors duration-150 hover:bg-secondary/50"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground tabular-nums">
-                      {formatTime(item.scheduledAt)}
-                    </p>
-                    <p className="text-sm font-semibold text-foreground">{item.medicationName}</p>
-                    <p className="text-xs text-muted-foreground">{item.dosage}</p>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <span
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-meta text-xs text-muted-foreground">
+                          {formatTime(item.scheduledAt)}
+                        </span>
+                        <span className="text-sm font-medium text-foreground">
+                          {item.medicationName}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        {item.dosage}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Badge variant="warning">PENDING</Badge>
+                    <Badge variant="warning">Pending</Badge>
                     {canMark ? (
-                      <Button size="sm" onClick={() => openMarkDialog(item)} className="rounded-xl">
+                      <Button
+                        size="sm"
+                        onClick={() => openMarkDialog(item)}
+                      >
                         Mark
                       </Button>
                     ) : null}
                     <Link
                       href={`/patients/${item.patientId}/doses`}
-                      className="inline-flex items-center text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                       aria-label="Open patient doses"
                     >
-                      <ChevronRight className="h-4 w-4" />
+                      <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
