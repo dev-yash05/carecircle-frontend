@@ -163,6 +163,10 @@ export function VitalsChart({ vitalType, readings, unit }: VitalsChartProps) {
                     </>
                   ) : null}
 
+                  {vitalType === "BLOOD_SUGAR" ? (
+                    <ReferenceLine y={250} stroke="#ef4444" strokeDasharray="4 4" label="250" />
+                  ) : null}
+
                   <Line
                     type="monotone"
                     dataKey="primary"

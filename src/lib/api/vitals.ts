@@ -21,6 +21,12 @@ export interface VitalReading {
   recordedByName?: string | null;
 }
 
+type RawVitalReading = VitalReading & {
+  anomalous?: boolean;
+  measuredAt?: string;
+  createdAt?: string;
+};
+
 export interface PaginatedResponse<T> {
   content: T[];
   totalElements: number;
@@ -77,16 +83,18 @@ function stripMarkers(notes: string | null | undefined) {
   return result || null;
 }
 
-function normalizeReading(reading: VitalReading, requestedType: VitalType): VitalReading {
+function normalizeReading(raw: RawVitalReading, requestedType: VitalType): VitalReading {
   return {
-    ...reading,
+    ...raw,
     vitalType: requestedType,
-    notes: stripMarkers(reading.notes),
+    isAnomalous: Boolean(raw.isAnomalous ?? raw.anomalous),
+    recordedAt: raw.recordedAt ?? raw.measuredAt ?? raw.createdAt ?? "",
+    notes: stripMarkers(raw.notes),
   };
 }
 
 function normalizePage(
-  data: PaginatedResponse<VitalReading>,
+  data: PaginatedResponse<RawVitalReading>,
   requestedType: VitalType,
   page: number,
   size: number,
@@ -131,7 +139,7 @@ export async function getVitals(
     });
 
     try {
-      const data = await apiClient<PaginatedResponse<VitalReading>>(
+      const data = await apiClient<PaginatedResponse<RawVitalReading>>(
         `/api/v1/organizations/${orgId}/patients/${patientId}/vitals?${query.toString()}`,
       );
       return normalizePage(data, vitalType, page, size);
@@ -164,16 +172,16 @@ export async function recordVital(
 
   const payloadForBackend: Record<string, unknown> = synthetic
     ? {
-        ...payload,
-        vitalType: backendType,
-        notes: prependMarker(payload.notes, synthetic.marker),
-      }
+      ...payload,
+      vitalType: backendType,
+      notes: prependMarker(payload.notes, synthetic.marker),
+    }
     : payload;
 
   for (let index = 0; index < candidates.length; index += 1) {
     const candidate = candidates[index];
     try {
-      const reading = await apiClient<VitalReading>(
+      const reading = await apiClient<RawVitalReading>(
         `/api/v1/organizations/${orgId}/patients/${patientId}/vitals`,
         {
           method: "POST",
