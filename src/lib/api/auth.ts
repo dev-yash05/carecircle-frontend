@@ -1,4 +1,4 @@
-import { ApiError, apiClient } from "./client";
+import { ApiError, apiClient, refreshAccessToken } from "./client";
 
 export interface User {
   id: string;
@@ -28,12 +28,22 @@ export async function getMe(): Promise<User> {
   let lastStatus = 401;
 
   for (const endpoint of endpoints) {
-    const res = await fetch(`${apiBase}${endpoint}`, {
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    const fetchMe = () =>
+      fetch(`${apiBase}${endpoint}`, {
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+    let res = await fetchMe();
+
+    if (res.status === 401) {
+      const refreshed = await refreshAccessToken();
+      if (refreshed) {
+        res = await fetchMe();
+      }
+    }
 
     if (res.ok) {
       const data = await res.json();
@@ -60,13 +70,13 @@ export async function logout(): Promise<void> {
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       await apiClient<void>("/api/auth/logout", { method: "POST" });
-    } else {
+    } else if (!(error instanceof ApiError && error.status === 401)) {
       throw error;
     }
   }
 
   if (typeof window !== "undefined") {
-    window.location.reload();
+    window.location.href = "/login";
   }
 }
 

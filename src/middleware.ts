@@ -6,7 +6,6 @@ const PUBLIC_PATH_PREFIXES = ["/login", "/auth/callback"];
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Allow public routes
   if (
     PUBLIC_EXACT_PATHS.includes(pathname) ||
     PUBLIC_PATH_PREFIXES.some((p) => pathname.startsWith(p))
@@ -14,7 +13,6 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Allow static assets and Next.js internals
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
@@ -23,10 +21,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check for the access_token cookie set by Spring Boot
-  const token = request.cookies.get("access_token");
+  const hasSession =
+    Boolean(request.cookies.get("access_token")?.value) ||
+    Boolean(request.cookies.get("refresh_token")?.value);
 
-  if (!token) {
+  if (!hasSession) {
     const loginUrl = new URL("/login", request.url);
     return NextResponse.redirect(loginUrl);
   }

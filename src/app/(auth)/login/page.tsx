@@ -1,14 +1,47 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { HeartPulse } from "lucide-react";
-import { redirectToGoogleLogin } from "@/lib/api/auth";
+import { getMe, redirectToGoogleLogin } from "@/lib/api/auth";
 
 function LoginContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const from = searchParams.get("from");
+  const [checkingSession, setCheckingSession] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    getMe()
+      .then((user) => {
+        if (!active) return;
+        const destination =
+          from && from.startsWith("/")
+            ? from
+            : user.role === "SUPER_ADMIN" && !user.organizationId
+              ? "/superadmin"
+              : "/dashboard";
+        router.replace(destination);
+      })
+      .catch(() => {
+        if (active) {
+          setCheckingSession(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [from, router]);
+
+  if (checkingSession) {
+    return (
+      <div className="h-64 animate-pulse rounded-2xl border border-border bg-card p-8" />
+    );
+  }
 
   return (
     <div className="animate-fade-in rounded-2xl border border-border bg-card p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-none">
