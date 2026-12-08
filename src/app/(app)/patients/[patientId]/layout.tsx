@@ -4,9 +4,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Droplets, Pencil } from "lucide-react";
+import { ArrowLeft, Droplets, Pencil } from "lucide-react";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { usePatient } from "@/lib/hooks/usePatients";
+import { cn } from "@/lib/utils";
 import { RoleGuard } from "@/components/layout/role-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -46,52 +47,62 @@ export default function PatientDetailLayout({
 
   return (
     <div className="space-y-5">
-      <Link href="/patients" className="inline-flex text-sm text-muted-foreground transition-colors hover:text-primary">
-        ← All patients
+      <Link
+        href="/patients"
+        className="pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+        All patients
       </Link>
 
       {patientQuery.isLoading || !patient ? (
-        <Skeleton className="h-44 rounded-xl" />
+        <Skeleton className="h-40 rounded-2xl" />
       ) : (
-        <Card className="border-border/90">
-          <CardContent className="space-y-4 p-4 sm:p-5">
+        <Card className="stagger-item">
+          <CardContent className="space-y-4 p-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-lg font-semibold text-primary">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/14 text-lg font-semibold text-primary">
                   {patient.name.slice(0, 1).toUpperCase()}
                 </div>
                 <div>
-                  <h1 className="text-xl font-semibold text-foreground sm:text-2xl">{patient.name}</h1>
-                  <p className="text-sm text-muted-foreground">{getAge(patient.dateOfBirth)} years old</p>
+                  <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                    {patient.name}
+                  </h1>
+                  <p className="font-mono-meta mt-0.5 text-xs text-muted-foreground">
+                    {getAge(patient.dateOfBirth)} years old
+                  </p>
                 </div>
               </div>
 
               <RoleGuard allowed={["ADMIN", "SUPER_ADMIN"]}>
                 <Button variant="outline" size="sm">
-                  <Pencil className="mr-2 h-4 w-4" />
+                  <Pencil className="h-3.5 w-3.5" strokeWidth={1.6} />
                   Edit
                 </Button>
               </RoleGuard>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              {patient.bloodGroup ? (
-                <span className="inline-flex items-center gap-1">
-                  <Droplets className="h-4 w-4 text-primary" />
-                  {patient.bloodGroup}
-                </span>
-              ) : null}
+            {(patient.bloodGroup || (patient.allergies && patient.allergies.length > 0)) ? (
+              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                {patient.bloodGroup ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-secondary/50 px-2.5 py-1 text-xs font-medium text-foreground">
+                    <Droplets className="h-3.5 w-3.5 text-primary" strokeWidth={1.6} />
+                    <span className="font-mono-meta">{patient.bloodGroup}</span>
+                  </span>
+                ) : null}
 
-              {(patient.allergies ?? []).slice(0, 4).map((allergy) => (
-                <Badge key={allergy} variant="warning">
-                  ⚠ {allergy}
-                </Badge>
-              ))}
-            </div>
+                {(patient.allergies ?? []).slice(0, 4).map((allergy) => (
+                  <Badge key={allergy} variant="warning">
+                    ⚠ {allergy}
+                  </Badge>
+                ))}
+              </div>
+            ) : null}
 
             {patient.notes ? (
               <p
-                className="text-sm text-muted-foreground"
+                className="text-sm leading-relaxed text-muted-foreground"
                 style={{
                   display: "-webkit-box",
                   WebkitLineClamp: 2,
@@ -106,8 +117,12 @@ export default function PatientDetailLayout({
         </Card>
       )}
 
-      <div className="overflow-x-auto border-b">
-        <nav className="flex min-w-max gap-6">
+      {/* Segmented pill tab bar with horizontal scroll-snap on mobile */}
+      <div
+        className="overflow-x-auto overscroll-x-contain rounded-2xl border border-border/80 bg-secondary/60 p-1"
+        style={{ touchAction: "pan-x", scrollSnapType: "x proximity" }}
+      >
+        <nav aria-label="Patient sections" className="flex min-w-max gap-1">
           {tabs.map((tab) => {
             const tabHref = `/patients/${patientId}${tab.href}`;
             const active = pathname === tabHref;
@@ -116,10 +131,14 @@ export default function PatientDetailLayout({
               <Link
                 key={tab.label}
                 href={tabHref}
-                className={[
-                  "border-b-2 pb-3 pt-1 text-sm font-medium transition-colors",
-                  active ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground",
-                ].join(" ")}
+                aria-current={active ? "page" : undefined}
+                style={{ scrollSnapAlign: "start" }}
+                className={cn(
+                  "pressable tab inline-flex min-h-[38px] items-center justify-center rounded-xl px-3.5 py-1.5 text-sm font-medium transition-[background-color,color,box-shadow] duration-150 ease-[var(--ease-out)]",
+                  active
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
               >
                 {tab.label}
               </Link>

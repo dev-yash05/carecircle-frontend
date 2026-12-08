@@ -2,6 +2,9 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   darkMode: ["class"],
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -58,8 +61,13 @@ const config: Config = {
         md: "calc(var(--radius) - 4px)",
         sm: "calc(var(--radius) - 6px)",
       },
+      transitionTimingFunction: {
+        "ease-out-expo": "var(--ease-out)",
+        "ease-in-out-expo": "var(--ease-in-out)",
+        "ease-drawer": "var(--ease-drawer)",
+      },
       animation: {
-        "fade-in": "fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "fade-in": "fade-in 0.28s var(--ease-out) both",
       },
     },
   },

@@ -8,6 +8,7 @@ import {
   type MarkDosePayload,
   useMarkDose,
 } from "@/lib/hooks/useDoses";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -66,8 +67,8 @@ export function MarkDoseDialog({
 
   const notesPlaceholder =
     action === "TAKEN"
-      ? "Optional note, for example patient took dose after breakfast"
-      : "Optional note, for example skipped due to nausea";
+      ? "Optional note, e.g. took dose after breakfast"
+      : "Optional note, e.g. skipped due to nausea";
 
   function resetDialogState() {
     setAction("TAKEN");
@@ -115,59 +116,63 @@ export function MarkDoseDialog({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Select action
-          </p>
+        <div className="mt-4 space-y-4">
+          <div className="space-y-2">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Select action
+            </p>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => setAction("TAKEN")}
-              className={[
-                "flex items-center gap-3 rounded-lg border p-4 text-left transition-colors",
-                action === "TAKEN"
-                  ? "border-primary bg-primary/5"
-                  : "border-border hover:border-primary/40",
-              ].join(" ")}
-            >
-              <CheckCircle2
-                className={[
-                  "h-5 w-5",
-                  action === "TAKEN" ? "text-primary" : "text-muted-foreground",
-                ].join(" ")}
-              />
-              <div>
-                <p className="text-sm font-semibold text-foreground">Taken</p>
-                <p className="text-xs text-muted-foreground">Dose was administered</p>
-              </div>
-            </button>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setAction("TAKEN")}
+                className={cn(
+                  "pressable flex items-center gap-3 rounded-xl border p-4 text-left transition-colors duration-150",
+                  action === "TAKEN"
+                    ? "border-primary bg-primary/8 ring-1 ring-primary/30"
+                    : "border-border bg-background/50 hover:border-primary/40",
+                )}
+              >
+                <CheckCircle2
+                  className={cn(
+                    "h-5 w-5 shrink-0",
+                    action === "TAKEN" ? "text-primary" : "text-muted-foreground",
+                  )}
+                  strokeWidth={1.75}
+                />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Taken</p>
+                  <p className="text-xs text-muted-foreground">Dose was administered</p>
+                </div>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setAction("SKIPPED")}
-              className={[
-                "flex items-center gap-3 rounded-lg border p-4 text-left transition-colors",
-                action === "SKIPPED"
-                  ? "border-warning bg-warning/10"
-                  : "border-border hover:border-warning/40",
-              ].join(" ")}
-            >
-              <Clock3
-                className={[
-                  "h-5 w-5",
-                  action === "SKIPPED" ? "text-warning" : "text-muted-foreground",
-                ].join(" ")}
-              />
-              <div>
-                <p className="text-sm font-semibold text-foreground">Skipped</p>
-                <p className="text-xs text-muted-foreground">Dose could not be given</p>
-              </div>
-            </button>
+              <button
+                type="button"
+                onClick={() => setAction("SKIPPED")}
+                className={cn(
+                  "pressable flex items-center gap-3 rounded-xl border p-4 text-left transition-colors duration-150",
+                  action === "SKIPPED"
+                    ? "border-warning bg-warning/10 ring-1 ring-warning/30"
+                    : "border-border bg-background/50 hover:border-warning/40",
+                )}
+              >
+                <Clock3
+                  className={cn(
+                    "h-5 w-5 shrink-0",
+                    action === "SKIPPED" ? "text-warning" : "text-muted-foreground",
+                  )}
+                  strokeWidth={1.75}
+                />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Skipped</p>
+                  <p className="text-xs text-muted-foreground">Dose could not be given</p>
+                </div>
+              </button>
+            </div>
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Notes
             </p>
             <Textarea

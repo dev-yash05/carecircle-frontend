@@ -36,8 +36,12 @@
     --ring: 174 74% 31%;
 
     --radius: 0.75rem;
+    --sidebar-width: 260px;
 
-    --sidebar-width: 256px;
+    /* Motion tokens (Emil Kowalski / Apple Fluid Interfaces) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   .dark {
@@ -79,13 +83,49 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100vh;
+    min-height: 100dvh;
+    overscroll-behavior: none;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
+  /* Prevent iOS Safari zoom on input focus while keeping desktop crisp */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  /* Kill 300ms tap delay and accidental text selection on interactive controls */
+  button,
+  a,
+  [role="button"],
+  .tappable {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  .tab,
+  .chip,
+  .drag-handle {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Optical tracking & leading for display headings */
   h1,
   h2,
   h3,
@@ -93,12 +133,15 @@
   h5,
   h6 {
     font-weight: 500;
+    letter-spacing: -0.015em;
   }
 }
 
 @layer utilities {
   .font-serif-display {
     font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
   }
 
   .font-mono-meta {
@@ -109,12 +152,54 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Apple-style translucent chrome with specular top edge & accessibility fallbacks */
+  .glass-chrome {
+    background-color: hsl(var(--card) / 0.78);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-chrome {
+      background-color: hsl(var(--card));
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .glass-chrome {
+      background-color: hsl(var(--card));
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  /* Press feedback for any interactive surface */
+  .pressable {
+    transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
+  /* Choreographed non-uniform entrance (shrinking gaps, capped under 300ms) */
+  .stagger-item {
+    animation: fade-in 260ms var(--ease-out) both;
+  }
+  .stagger-item:nth-child(1) { animation-delay: 0ms; }
+  .stagger-item:nth-child(2) { animation-delay: 45ms; }
+  .stagger-item:nth-child(3) { animation-delay: 80ms; }
+  .stagger-item:nth-child(4) { animation-delay: 105ms; }
+  .stagger-item:nth-child(5) { animation-delay: 125ms; }
+  .stagger-item:nth-child(n + 6) { animation-delay: 140ms; }
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -122,12 +207,26 @@
   }
 }
 
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: gentler opacity cross-fades, drop transform movement & stagger delays */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .animate-fade-in,
+  .stagger-item {
+    animation-name: fade-only !important;
+    animation-duration: 180ms !important;
+    animation-delay: 0ms !important;
+    transform: none !important;
+  }
+
+  .pressable:active {
+    transform: none !important;
   }
 }

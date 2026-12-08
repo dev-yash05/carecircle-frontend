@@ -101,13 +101,13 @@ const previewDoses = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-[100svh] bg-background text-foreground">
       {/* Navigation */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <header className="glass-chrome sticky top-0 z-40 border-b border-border/80 pt-[env(safe-area-inset-top,0px)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <HeartPulse className="h-[18px] w-[18px]" strokeWidth={1.5} />
+          <Link href="/" className="pressable inline-flex items-center gap-2.5 rounded-lg">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+              <HeartPulse className="h-[18px] w-[18px]" strokeWidth={1.6} />
             </span>
             <span className="text-base font-semibold tracking-tight text-foreground">
               CareCircle
@@ -123,10 +123,10 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <Link
               href="/login"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="pressable rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               Sign in
             </Link>
@@ -139,10 +139,10 @@ export default function LandingPage() {
 
       <main>
         {/* Asymmetric Split Hero */}
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:pb-24 lg:pt-20">
+        <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:pb-24 lg:pt-20">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
-            {/* Left: Copy & Actions */}
-            <div className="animate-fade-in lg:col-span-6">
+            {/* Left: Lead Copy & Actions */}
+            <div className="stagger-item lg:col-span-6">
               <h1 className="font-serif-display text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[56px]">
                 Coordinate family care without the guesswork
               </h1>
@@ -155,7 +155,7 @@ export default function LandingPage() {
                 <Button asChild size="lg">
                   <Link href="/login">
                     Continue with Google
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
@@ -169,8 +169,8 @@ export default function LandingPage() {
               </p>
             </div>
 
-            {/* Right: Live Product Workspace Preview */}
-            <div className="lg:col-span-6">
+            {/* Right: Support Live Product Workspace Preview */}
+            <div className="stagger-item lg:col-span-6">
               <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_8px_24px_rgba(0,0,0,0.05)] dark:shadow-none sm:p-6">
                 {/* Preview header */}
                 <div className="flex items-center justify-between border-b border-border pb-4">

@@ -44,15 +44,15 @@ function LoginContent() {
   }
 
   return (
-    <div className="animate-fade-in rounded-2xl border border-border bg-card p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-none">
+    <div className="animate-fade-in rounded-2xl border border-border/90 bg-card p-7 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none sm:p-8">
       <div className="mb-8 text-center">
         <Link
           href="/"
-          className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+          className="pressable mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm"
         >
-          <HeartPulse className="h-5 w-5" strokeWidth={1.5} />
+          <HeartPulse className="h-5 w-5" strokeWidth={1.6} />
         </Link>
-        <h1 className="text-2xl font-medium tracking-tight text-foreground">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Sign in to CareCircle
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -68,7 +68,7 @@ function LoginContent() {
       <button
         id="google-sign-in-button"
         onClick={redirectToGoogleLogin}
-        className="flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary active:scale-[0.99]"
+        className="pressable flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary"
       >
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path

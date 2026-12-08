@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Droplets } from "lucide-react";
+import { ChevronRight, Droplets } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Patient } from "@/lib/api/patients";
@@ -28,32 +28,41 @@ export function PatientCard({ patient }: { patient: Patient }) {
   const overflow = Math.max(allergies.length - visibleAllergies.length, 0);
 
   return (
-    <Link href={`/patients/${patient.id}`} className="group block">
-      <Card className="h-full transition-colors duration-150 group-hover:border-foreground/20">
-        <CardContent className="space-y-3 p-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-sm font-medium text-primary">
-              {initials || "P"}
+    <Link href={`/patients/${patient.id}`} className="pressable group block">
+      <Card className="h-full transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)] group-hover:border-foreground/20 group-hover:shadow-md">
+        <CardContent className="space-y-3.5 p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-sm font-semibold text-primary">
+                {initials || "P"}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-base font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
+                  {patient.name}
+                </p>
+                <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="font-mono-meta">{getAge(patient.dateOfBirth)} yrs</span>
+                  {patient.bloodGroup ? (
+                    <>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1 font-mono-meta">
+                        <Droplets className="h-3 w-3 text-primary" strokeWidth={1.6} />
+                        {patient.bloodGroup}
+                      </span>
+                    </>
+                  ) : null}
+                </div>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="truncate text-base font-medium leading-tight text-foreground transition-colors group-hover:text-primary">
-                {patient.name}
-              </p>
-              <p className="font-mono-meta mt-0.5 text-xs text-muted-foreground">
-                {getAge(patient.dateOfBirth)} years
-              </p>
-            </div>
+
+            <ChevronRight
+              className="h-4 w-4 shrink-0 text-muted-foreground/60 transition-transform duration-150 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:text-foreground"
+              strokeWidth={1.6}
+            />
           </div>
 
-          {patient.bloodGroup ? (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Droplets className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.5} />
-              <span className="font-mono-meta">{patient.bloodGroup}</span>
-            </div>
-          ) : null}
-
           {visibleAllergies.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 border-t border-border/60 pt-3">
               {visibleAllergies.map((allergy) => (
                 <Badge key={allergy} variant="warning">
                   {allergy}

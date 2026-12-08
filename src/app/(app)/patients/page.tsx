@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Plus, Search, X } from "lucide-react";
 import { ApiError } from "@/lib/api/client";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { useCreatePatient, usePatients } from "@/lib/hooks/usePatients";
@@ -59,21 +59,30 @@ export default function PatientsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="stagger-item flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">Patients</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{totalElements} patients in this family.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Patients
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {totalElements} {totalElements === 1 ? "patient" : "patients"} in this family circle
+          </p>
         </div>
 
         <RoleGuard allowed={["ADMIN", "SUPER_ADMIN"]}>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-              <Button>Add patient</Button>
+              <Button>
+                <Plus className="h-4 w-4" strokeWidth={1.75} />
+                Add patient
+              </Button>
             </DialogTrigger>
             <DialogContent className="max-w-xl">
               <DialogHeader>
                 <DialogTitle>Add a patient</DialogTitle>
-                <DialogDescription>Capture the basics now, add medications and vitals in later sprints.</DialogDescription>
+                <DialogDescription>
+                  Create a care profile to track medications, doses, and vitals.
+                </DialogDescription>
               </DialogHeader>
               <PatientForm mode="create" submitLabel="Create patient" onSubmit={handleCreate} />
             </DialogContent>
@@ -81,23 +90,37 @@ export default function PatientsPage() {
         </RoleGuard>
       </div>
 
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="stagger-item relative">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={search}
+          enterKeyHint="search"
           onChange={(event) => {
             setSearch(event.target.value);
             setPage(0);
           }}
-          placeholder="Search patients"
-          className="pl-9"
+          placeholder="Search patients by name…"
+          className="pl-10 pr-10"
         />
+        {search ? (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch("");
+              setPage(0);
+            }}
+            aria-label="Clear search"
+            className="pressable absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        ) : null}
       </div>
 
       {patientsQuery.isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="h-44 rounded-xl" />
+            <Skeleton key={index} className="h-36 rounded-2xl" />
           ))}
         </div>
       ) : null}
@@ -105,7 +128,7 @@ export default function PatientsPage() {
       {!patientsQuery.isLoading && filteredPatients.length === 0 ? (
         <Card className="border-dashed">
           <CardHeader>
-            <CardTitle className="text-lg">No patients yet.</CardTitle>
+            <CardTitle className="text-lg">No patients yet</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
             <p>Add patient profiles to track medications, doses, vitals, and notes in one place.</p>
@@ -117,7 +140,7 @@ export default function PatientsPage() {
       ) : null}
 
       {!patientsQuery.isLoading && filteredPatients.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+        <div className="stagger-item grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
           {filteredPatients.map((patient) => (
             <PatientCard key={patient.id} patient={patient} />
           ))}
@@ -125,12 +148,15 @@ export default function PatientsPage() {
       ) : null}
 
       <div className="flex items-center justify-between rounded-2xl border border-border/90 bg-card p-3">
-        <Button variant="outline" onClick={() => setPage((prev) => Math.max(0, prev - 1))} disabled={page === 0}>
+        <Button variant="outline" size="sm" onClick={() => setPage((prev) => Math.max(0, prev - 1))} disabled={page === 0}>
           Previous
         </Button>
-        <p className="text-sm text-muted-foreground">Page {page + 1} of {totalPages}</p>
+        <p className="font-mono-meta text-xs text-muted-foreground">
+          Page {page + 1} of {totalPages}
+        </p>
         <Button
           variant="outline"
+          size="sm"
           onClick={() => setPage((prev) => Math.min(totalPages - 1, prev + 1))}
           disabled={page + 1 >= totalPages}
         >

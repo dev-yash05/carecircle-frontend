@@ -4,6 +4,7 @@ import { ClipboardList } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { type DoseEvent, type DoseStatus, useDoses } from "@/lib/hooks/useDoses";
+import { cn } from "@/lib/utils";
 import { MarkDoseDialog } from "@/components/doses/MarkDoseDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -54,8 +55,8 @@ function formatTime(input: string) {
 }
 
 function rowClassName(status: DoseStatus) {
-  if (status === "PENDING") return "border-warning/30 bg-warning/5";
-  if (status === "MISSED") return "border-destructive/30 bg-destructive/5";
+  if (status === "PENDING") return "border-warning/35 bg-warning/5";
+  if (status === "MISSED") return "border-destructive/35 bg-destructive/5";
   return "border-border bg-card";
 }
 
@@ -121,12 +122,12 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
                 setStatusFilter(filter.value);
                 setPage(0);
               }}
-              className={[
-                "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+              className={cn(
+                "pressable chip min-h-[36px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150",
                 active
-                  ? "border-primary bg-primary text-primary-foreground"
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
                   : "border-border bg-card text-muted-foreground hover:text-foreground",
-              ].join(" ")}
+              )}
             >
               {filter.label}
             </button>
@@ -137,7 +138,7 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
       {query.isLoading ? (
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, index) => (
-            <Skeleton key={index} className="h-24 rounded-xl" />
+            <Skeleton key={index} className="h-24 rounded-2xl" />
           ))}
         </div>
       ) : null}
@@ -145,21 +146,21 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
       {!query.isLoading && (query.data?.content.length ?? 0) === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
-            <ClipboardList className="h-8 w-8 text-muted-foreground" />
+            <ClipboardList className="h-8 w-8 text-muted-foreground" strokeWidth={1.5} />
             <p className="text-sm text-muted-foreground">No doses scheduled yet.</p>
           </CardContent>
         </Card>
       ) : null}
 
       {!query.isLoading && groups.length > 0 ? (
-        <div className="space-y-5">
+        <div className="space-y-6">
           {groups.map((group) => (
             <section key={group.label} className="space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <h3 className="font-mono-meta text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 {group.label}
               </h3>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {group.doses.map((dose) => (
                   <Card key={dose.id} className={rowClassName(dose.status)}>
                     <CardHeader className="pb-2">
@@ -168,7 +169,7 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
                           <CardTitle className="text-sm font-semibold text-foreground">
                             {dose.medicationName}
                           </CardTitle>
-                          <p className="mt-1 text-sm text-muted-foreground">
+                          <p className="font-mono-meta mt-1 text-xs text-muted-foreground">
                             {formatTime(dose.scheduledAt)} · {dose.dosage}
                           </p>
                         </div>
@@ -187,17 +188,17 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
 
                     <CardContent className="pt-0 text-sm text-muted-foreground">
                       {dose.status === "TAKEN" && dose.markedByName ? (
-                        <p>
+                        <p className="text-xs">
                           Given by {dose.markedByName}
                           {dose.markedAt ? ` · ${formatTime(dose.markedAt)}` : ""}
                         </p>
                       ) : null}
 
                       {dose.status === "SKIPPED" && dose.markedByName ? (
-                        <p>Skipped by {dose.markedByName}</p>
+                        <p className="text-xs">Skipped by {dose.markedByName}</p>
                       ) : null}
 
-                      {dose.notes ? <p className="mt-1 italic">{dose.notes}</p> : null}
+                      {dose.notes ? <p className="mt-1 text-xs italic">{dose.notes}</p> : null}
                     </CardContent>
                   </Card>
                 ))}
@@ -207,19 +208,21 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
         </div>
       ) : null}
 
-      <div className="flex items-center justify-between rounded-lg border p-3">
+      <div className="flex items-center justify-between rounded-2xl border border-border/90 bg-card p-3">
         <Button
           variant="outline"
+          size="sm"
           onClick={() => setPage((prev) => Math.max(0, prev - 1))}
           disabled={page === 0 || query.isLoading}
         >
           Previous
         </Button>
-        <p className="text-sm text-muted-foreground">
+        <p className="font-mono-meta text-xs text-muted-foreground">
           Page {page + 1} of {totalPages}
         </p>
         <Button
           variant="outline"
+          size="sm"
           onClick={() => setPage((prev) => Math.min(totalPages - 1, prev + 1))}
           disabled={query.isLoading || page + 1 >= totalPages}
         >
