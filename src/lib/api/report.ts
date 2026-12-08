@@ -21,6 +21,7 @@ export async function downloadMonthlyReport(orgId: string, patientId: string, mo
   const response = await fetch(`${API_BASE}${endpoint}`, {
     method: "GET",
     credentials: "include",
+    signal: AbortSignal.timeout(30_000),
     headers: {
       Accept: "application/pdf,application/octet-stream",
     },

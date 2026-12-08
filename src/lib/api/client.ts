@@ -1,4 +1,13 @@
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
+
+function createTimeoutSignal(timeoutMs: number, existingSignal?: AbortSignal | null): AbortSignal {
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  if (existingSignal && typeof AbortSignal.any === "function") {
+    return AbortSignal.any([existingSignal, timeoutSignal]);
+  }
+  return existingSignal ?? timeoutSignal;
+}
 
 export class ApiError extends Error {
   constructor(
@@ -17,6 +26,7 @@ export async function refreshAccessToken(): Promise<boolean> {
     refreshPromise = fetch(`${API_BASE}/api/v1/auth/refresh`, {
       method: "POST",
       credentials: "include",
+      signal: AbortSignal.timeout(DEFAULT_REQUEST_TIMEOUT_MS),
       headers: {
         "Content-Type": "application/json",
       },
@@ -33,19 +43,21 @@ export async function refreshAccessToken(): Promise<boolean> {
 
 export async function apiClient<T>(
   path: string,
-  options: RequestInit = {}
+  options: RequestInit & { timeoutMs?: number } = {}
 ): Promise<T> {
+  const { timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS, signal, ...fetchOptions } = options;
   const url = `${API_BASE}${path}`;
   const isAuthAction =
     path.includes("/auth/refresh") || path.includes("/auth/logout");
 
   const execute = () =>
     fetch(url, {
-      ...options,
+      ...fetchOptions,
       credentials: "include",
+      signal: createTimeoutSignal(timeoutMs, signal),
       headers: {
         "Content-Type": "application/json",
-        ...options.headers,
+        ...fetchOptions.headers,
       },
     });
 

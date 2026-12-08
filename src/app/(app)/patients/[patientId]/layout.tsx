@@ -264,7 +264,18 @@ export default function PatientDetailLayout({
         </nav>
       </div>
 
-      <div>{children}</div>
+      <div>
+        <React.Suspense
+          fallback={
+            <div className="space-y-4">
+              <Skeleton className="h-36 w-full rounded-2xl" />
+              <Skeleton className="h-48 w-full rounded-2xl" />
+            </div>
+          }
+        >
+          {children}
+        </React.Suspense>
+      </div>
 
       {process.env.NODE_ENV === "development" ? (
         <div
