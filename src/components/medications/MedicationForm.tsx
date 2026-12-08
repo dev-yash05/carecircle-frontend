@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleHelp } from "lucide-react";
+import { QuestionMarkCircleIcon } from "@/components/icons/heroicons";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
@@ -103,7 +103,7 @@ export function MedicationForm({ onSubmit }: MedicationFormProps) {
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
             >
-              <CircleHelp className="h-3.5 w-3.5" />
+              <QuestionMarkCircleIcon className="h-3.5 w-3.5" />
               Help
             </a>
           </div>

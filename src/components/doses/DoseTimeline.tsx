@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardList } from "lucide-react";
+import { ClipboardDocumentListIcon } from "@/components/icons/heroicons";
 import { useMemo, useState } from "react";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { type DoseEvent, type DoseStatus, useDoses } from "@/lib/hooks/useDoses";
@@ -146,7 +146,7 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
       {!query.isLoading && (query.data?.content.length ?? 0) === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
-            <ClipboardList className="h-8 w-8 text-muted-foreground" strokeWidth={1.5} />
+            <ClipboardDocumentListIcon className="h-8 w-8 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">No doses scheduled yet.</p>
           </CardContent>
         </Card>

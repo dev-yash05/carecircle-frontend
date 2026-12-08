@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheckIcon } from "@/components/icons/heroicons";
 import { useState } from "react";
 import { useAuditLog } from "@/lib/hooks/useAuditLog";
 import { Button } from "@/components/ui/button";
@@ -73,7 +73,7 @@ export function AuditLogTable({ patientId }: { patientId: string }) {
               {!query.isLoading && (query.data?.content.length ?? 0) === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-4 py-12 text-center">
-                    <ShieldCheck className="mx-auto h-8 w-8 text-muted-foreground" />
+                    <ShieldCheckIcon className="mx-auto h-8 w-8 text-muted-foreground" />
                     <p className="mt-3 text-sm text-muted-foreground">No audit events yet</p>
                   </td>
                 </tr>

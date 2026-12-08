@@ -4,7 +4,12 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, ArrowLeft, Droplets, Pencil } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ExclamationCircleIcon,
+  HeartIcon,
+  PencilSquareIcon,
+} from "@/components/icons/heroicons";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { usePatient } from "@/lib/hooks/usePatients";
 import { cn } from "@/lib/utils";
@@ -122,7 +127,7 @@ export default function PatientDetailLayout({
         href="/patients"
         className="pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+        <ArrowLeftIcon className="h-4 w-4" />
         All patients
       </Link>
 
@@ -132,7 +137,7 @@ export default function PatientDetailLayout({
         <Card className="border-destructive/35 bg-destructive/5">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
             <div className="flex items-center gap-3 text-sm text-destructive">
-              <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              <ExclamationCircleIcon className="h-4 w-4 shrink-0" />
               <span>Unable to load patient details right now.</span>
             </div>
             <Button variant="outline" size="sm" onClick={() => patientQuery.refetch()}>
@@ -163,7 +168,7 @@ export default function PatientDetailLayout({
 
               <RoleGuard allowed={["ADMIN", "SUPER_ADMIN"]}>
                 <Button variant="outline" size="sm" className="shrink-0">
-                  <Pencil className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <PencilSquareIcon className="h-3.5 w-3.5" />
                   Edit
                 </Button>
               </RoleGuard>
@@ -173,7 +178,7 @@ export default function PatientDetailLayout({
               <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 {patient.bloodGroup ? (
                   <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border/80 bg-secondary/50 px-2.5 py-1 text-xs font-medium text-foreground">
-                    <Droplets className="h-3.5 w-3.5 text-primary" strokeWidth={1.6} />
+                    <HeartIcon className="h-3.5 w-3.5 text-primary" />
                     <span className="font-mono-meta">{patient.bloodGroup}</span>
                   </span>
                 ) : null}

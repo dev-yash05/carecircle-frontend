@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus, Search, X } from "lucide-react";
+import { MagnifyingGlassIcon, PlusIcon, XMarkIcon } from "@/components/icons/heroicons";
 import { ApiError } from "@/lib/api/client";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { useCreatePatient, usePatients } from "@/lib/hooks/usePatients";
@@ -73,7 +73,7 @@ export default function PatientsPage() {
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
               <Button>
-                <Plus className="h-4 w-4" strokeWidth={1.75} />
+                <PlusIcon className="h-4 w-4" />
                 Add patient
               </Button>
             </DialogTrigger>
@@ -91,7 +91,7 @@ export default function PatientsPage() {
       </div>
 
       <div className="stagger-item relative">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={search}
           enterKeyHint="search"
@@ -112,7 +112,7 @@ export default function PatientsPage() {
             aria-label="Clear search"
             className="pressable absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground"
           >
-            <X className="h-3.5 w-3.5" />
+            <XMarkIcon className="h-3.5 w-3.5" />
           </button>
         ) : null}
       </div>

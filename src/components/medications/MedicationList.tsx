@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Pill, Trash2 } from "lucide-react";
+import { BeakerIcon, CalendarDaysIcon, TrashIcon } from "@/components/icons/heroicons";
 import { useState } from "react";
 import { ApiError } from "@/lib/api/client";
 import { useDeactivateMedication, useMedications } from "@/lib/hooks/useMedications";
@@ -58,7 +58,7 @@ export function MedicationList({ patientId }: { patientId: string }) {
 
       {!query.isLoading && (query.data?.length ?? 0) === 0 ? (
         <div className="rounded-xl border border-dashed p-12 text-center">
-          <Pill className="mx-auto h-8 w-8 text-muted-foreground" />
+          <BeakerIcon className="mx-auto h-8 w-8 text-muted-foreground" />
           <p className="mt-3 text-sm text-muted-foreground">No active medications</p>
         </div>
       ) : null}
@@ -70,7 +70,7 @@ export function MedicationList({ patientId }: { patientId: string }) {
               <div className="flex min-w-0 items-start justify-between gap-4">
                 <div className="flex min-w-0 flex-1 items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                    <Pill className="h-4 w-4" />
+                    <BeakerIcon className="h-4 w-4" />
                   </div>
 
                   <div className="min-w-0 flex-1 space-y-2">
@@ -85,7 +85,7 @@ export function MedicationList({ patientId }: { patientId: string }) {
                     </div>
 
                     <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-                      <CalendarDays className="h-3.5 w-3.5" />
+                      <CalendarDaysIcon className="h-3.5 w-3.5" />
                       Starts {formatDate(item.startDate)}
                       {item.endDate ? ` • Ends ${formatDate(item.endDate)}` : ""}
                     </p>
@@ -103,7 +103,7 @@ export function MedicationList({ patientId }: { patientId: string }) {
                     aria-label="Remove medication"
                     onClick={() => setTarget({ id: item.id, name: item.name })}
                   >
-                    <Trash2 className="h-4 w-4 text-destructive" />
+                    <TrashIcon className="h-4 w-4 text-destructive" />
                   </Button>
                 ) : null}
               </div>

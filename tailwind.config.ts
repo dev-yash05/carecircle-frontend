@@ -14,7 +14,6 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],
-        serif: ["var(--font-serif)", "serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
@@ -57,9 +56,10 @@ const config: Config = {
         },
       },
       borderRadius: {
+        xl: "calc(var(--radius) + 4px)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 4px)",
-        sm: "calc(var(--radius) - 6px)",
+        sm: "calc(var(--radius) - 8px)",
       },
       transitionTimingFunction: {
         "ease-out-expo": "var(--ease-out)",
@@ -68,6 +68,8 @@ const config: Config = {
       },
       animation: {
         "fade-in": "fade-in 0.28s var(--ease-out) both",
+        "shiny-sweep": "shiny-sweep 3.5s linear infinite",
+        "aurora-drift": "aurora-drift 14s ease-in-out infinite",
       },
     },
   },

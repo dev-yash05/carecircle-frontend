@@ -4,77 +4,81 @@
 
 @layer base {
   :root {
-    --background: 40 30% 95%;
-    --foreground: 33 17% 10%;
+    /* Nordic Daylight — crisp porcelain-ice canvas + clinical cyan-teal & health emerald */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
 
-    --card: 40 50% 98%;
-    --card-foreground: 33 17% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 40 50% 98%;
-    --popover-foreground: 33 17% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 174 74% 31%;
+    --primary: 189 94% 34%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 38 24% 90%;
-    --secondary-foreground: 33 17% 10%;
+    --secondary: 210 32% 94%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 38 24% 91%;
-    --muted-foreground: 33 11% 40%;
+    --muted: 210 30% 94%;
+    --muted-foreground: 215 16% 45%;
 
-    --accent: 38 24% 90%;
-    --accent-foreground: 33 17% 10%;
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 48%;
+    --destructive: 0 78% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --warning: 38 92% 48%;
-    --warning-foreground: 33 17% 10%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
 
-    --border: 34 15% 88%;
-    --input: 34 15% 86%;
-    --ring: 174 74% 31%;
+    --border: 214 28% 90%;
+    --input: 214 26% 88%;
+    --ring: 189 94% 34%;
 
-    --radius: 0.75rem;
-    --sidebar-width: 260px;
+    --radius: 1rem;
+    --spotlight-color: rgba(8, 145, 178, 0.11);
 
-    /* Motion tokens (Emil Kowalski / Apple Fluid Interfaces) */
+    /* Motion tokens */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   .dark {
-    --background: 35 9% 9%;
-    --foreground: 38 35% 91%;
+    /* Midnight Obsidian — deep slate canvas + luminous cyan & emerald */
+    --background: 222 42% 6%;
+    --foreground: 210 40% 96%;
 
-    --card: 30 8% 11%;
-    --card-foreground: 38 35% 91%;
+    --card: 222 33% 10%;
+    --card-foreground: 210 40% 96%;
 
-    --popover: 30 8% 11%;
-    --popover-foreground: 38 35% 91%;
+    --popover: 222 33% 11%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 174 60% 45%;
-    --primary-foreground: 30 8% 7%;
+    --primary: 186 86% 48%;
+    --primary-foreground: 222 47% 8%;
 
-    --secondary: 36 8% 14%;
-    --secondary-foreground: 38 35% 91%;
+    --secondary: 217 28% 15%;
+    --secondary-foreground: 210 40% 96%;
 
-    --muted: 36 8% 14%;
-    --muted-foreground: 36 8% 58%;
+    --muted: 217 28% 14%;
+    --muted-foreground: 215 20% 62%;
 
-    --accent: 36 8% 15%;
-    --accent-foreground: 38 35% 91%;
+    --accent: 160 76% 45%;
+    --accent-foreground: 222 47% 8%;
 
-    --destructive: 358 75% 59%;
+    --destructive: 0 76% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 30 8% 7%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 47% 8%;
 
-    --border: 36 8% 20%;
-    --input: 36 8% 20%;
-    --ring: 174 60% 45%;
+    --border: 217 25% 18%;
+    --input: 217 25% 19%;
+    --ring: 186 86% 48%;
+
+    --spotlight-color: rgba(34, 211, 238, 0.14);
   }
 }
 
@@ -98,7 +102,6 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  /* Prevent iOS Safari zoom on input focus while keeping desktop crisp */
   @media (pointer: coarse) {
     input,
     textarea,
@@ -107,7 +110,6 @@
     }
   }
 
-  /* Kill 300ms tap delay and accidental text selection on interactive controls */
   button,
   a,
   [role="button"],
@@ -125,25 +127,18 @@
     -webkit-touch-callout: none;
   }
 
-  /* Optical tracking & leading for display headings */
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
-  .font-serif-display {
-    font-family: var(--font-serif), Georgia, serif;
-    letter-spacing: -0.02em;
-    font-optical-sizing: auto;
-  }
-
   .font-mono-meta {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
@@ -153,11 +148,31 @@
     text-wrap: balance;
   }
 
-  /* Apple-style translucent chrome with specular top edge & accessibility fallbacks */
+  /* Subtle ambient dot grid for modern Bento workspaces */
+  .bg-dot-grid {
+    background-image: radial-gradient(hsl(var(--border) / 0.85) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Floating glass chrome */
   .glass-chrome {
     background-color: hsl(var(--card) / 0.78);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .bento-card {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      0 8px 24px -8px rgba(15, 23, 42, 0.05);
+  }
+
+  .dark .bento-card {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.25),
+      0 12px 32px -12px rgba(0, 0, 0, 0.45);
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -176,15 +191,13 @@
     }
   }
 
-  /* Press feedback for any interactive surface */
   .pressable {
-    transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
+    transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
   }
   .pressable:active {
     transform: scale(0.97);
   }
 
-  /* Choreographed non-uniform entrance (shrinking gaps, capped under 300ms) */
   .stagger-item {
     animation: fade-in 260ms var(--ease-out) both;
   }
@@ -216,7 +229,24 @@
   }
 }
 
-/* Reduced motion: gentler opacity cross-fades, drop transform movement & stagger delays */
+@keyframes shiny-sweep {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .stagger-item {

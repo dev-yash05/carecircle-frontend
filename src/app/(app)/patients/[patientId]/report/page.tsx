@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { FileText, Loader2 } from "lucide-react";
+import { ArrowPathIcon, DocumentTextIcon } from "@/components/icons/heroicons";
 import { ApiError } from "@/lib/api/client";
 import { downloadMonthlyReport } from "@/lib/api/report";
 import { useAuthStore } from "@/lib/stores/authStore";
@@ -79,7 +79,7 @@ export default function ReportPage({
         <CardHeader className="space-y-3">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <FileText className="h-5 w-5" />
+              <DocumentTextIcon className="h-5 w-5" />
             </div>
             <div>
               <CardTitle className="text-xl">Monthly Health Report</CardTitle>
@@ -102,7 +102,7 @@ export default function ReportPage({
           </div>
 
           <Button className="w-full" onClick={handleDownload} disabled={isDownloading}>
-            {isDownloading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            {isDownloading ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : null}
             {isDownloading ? "Generating report..." : `Download ${prettyMonth(month)} report`}
           </Button>
         </CardContent>

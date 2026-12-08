@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, AlertTriangle, CheckCircle2, Heart, XCircle } from "lucide-react";
+import {
+  CheckCircleIcon,
+  ExclamationTriangleIcon,
+  HeartIcon,
+  HeartPulseIcon,
+  XCircleIcon,
+} from "@/components/icons/heroicons";
 import { useDashboardStore } from "@/lib/stores/dashboardStore";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -20,18 +26,18 @@ function timeAgo(timestamp: string) {
 
 function iconForType(type: string) {
   if (type === "DOSE_MARKED") {
-    return <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" strokeWidth={1.6} />;
+    return <CheckCircleIcon className="h-4 w-4 shrink-0 text-accent" />;
   }
   if (type === "DOSE_MISSED") {
-    return <XCircle className="h-4 w-4 shrink-0 text-destructive" strokeWidth={1.6} />;
+    return <XCircleIcon className="h-4 w-4 shrink-0 text-destructive" />;
   }
   if (type === "VITAL_RECORDED") {
-    return <Heart className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.6} />;
+    return <HeartIcon className="h-4 w-4 shrink-0 text-primary" />;
   }
   if (type.includes("ANOMALY")) {
-    return <AlertTriangle className="h-4 w-4 shrink-0 text-destructive" strokeWidth={1.6} />;
+    return <ExclamationTriangleIcon className="h-4 w-4 shrink-0 text-destructive" />;
   }
-  return <Activity className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.6} />;
+  return <HeartPulseIcon className="h-4 w-4 shrink-0 text-muted-foreground" />;
 }
 
 export function ActivityFeed() {
@@ -42,7 +48,7 @@ export function ActivityFeed() {
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
-            <Activity className="h-4 w-4" strokeWidth={1.75} />
+            <HeartPulseIcon className="h-4 w-4" />
           </span>
           <div className="min-w-0">
             <CardTitle className="truncate text-base font-semibold">Live activity</CardTitle>

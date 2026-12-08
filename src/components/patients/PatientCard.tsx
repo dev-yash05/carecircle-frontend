@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Droplets } from "lucide-react";
+import { ChevronRightIcon, HeartIcon } from "@/components/icons/heroicons";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import type { Patient } from "@/lib/api/patients";
 
 function getAge(dateOfBirth: string) {
@@ -28,12 +28,12 @@ export function PatientCard({ patient }: { patient: Patient }) {
   const overflow = Math.max(allergies.length - visibleAllergies.length, 0);
 
   return (
-    <Link href={`/patients/${patient.id}`} className="pressable group block">
-      <Card className="h-full transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)] group-hover:border-foreground/20 group-hover:shadow-md">
-        <CardContent className="space-y-3.5 p-5">
+    <Link href={`/patients/${patient.id}`} className="pressable group block h-full">
+      <SpotlightCard className="h-full p-5 transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)] group-hover:border-primary/40 group-hover:shadow-md">
+        <div className="space-y-3.5">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-sm font-semibold text-primary">
+            <div className="flex min-w-0 items-center gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 to-accent/15 text-sm font-semibold text-primary ring-1 ring-primary/20">
                 {initials || "P"}
               </div>
               <div className="min-w-0">
@@ -46,7 +46,7 @@ export function PatientCard({ patient }: { patient: Patient }) {
                     <>
                       <span>·</span>
                       <span className="inline-flex items-center gap-1 font-mono-meta">
-                        <Droplets className="h-3 w-3 text-primary" strokeWidth={1.6} />
+                        <HeartIcon className="h-3 w-3 text-primary" />
                         {patient.bloodGroup}
                       </span>
                     </>
@@ -55,10 +55,7 @@ export function PatientCard({ patient }: { patient: Patient }) {
               </div>
             </div>
 
-            <ChevronRight
-              className="h-4 w-4 shrink-0 text-muted-foreground/60 transition-transform duration-150 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:text-foreground"
-              strokeWidth={1.6}
-            />
+            <ChevronRightIcon className="h-4 w-4 shrink-0 text-muted-foreground/60 transition-transform duration-150 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:text-primary" />
           </div>
 
           {visibleAllergies.length > 0 ? (
@@ -71,8 +68,8 @@ export function PatientCard({ patient }: { patient: Patient }) {
               {overflow > 0 ? <Badge variant="outline">+{overflow}</Badge> : null}
             </div>
           ) : null}
-        </CardContent>
-      </Card>
+        </div>
+      </SpotlightCard>
     </Link>
   );
 }

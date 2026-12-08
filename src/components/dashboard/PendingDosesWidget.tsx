@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ChevronRight, Pill } from "lucide-react";
+import { BeakerIcon, CheckCircleIcon, ChevronRightIcon } from "@/components/icons/heroicons";
 import { useQuery } from "@tanstack/react-query";
 import { getDashboardSummary } from "@/lib/api/dashboard";
 import type { DoseEvent } from "@/lib/hooks/useDoses";
@@ -59,7 +59,7 @@ export function PendingDosesWidget() {
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-warning/12 text-warning">
-            <Pill className="h-4 w-4" strokeWidth={1.75} />
+            <BeakerIcon className="h-4 w-4" />
           </span>
           <div className="min-w-0">
             <CardTitle className="truncate text-base font-semibold">Pending doses</CardTitle>
@@ -96,7 +96,7 @@ export function PendingDosesWidget() {
 
         {!dashboardQuery.isLoading && !dashboardQuery.isError && pending.length === 0 ? (
           <div className="flex items-center gap-3 rounded-xl border border-border/80 bg-secondary/40 p-4 text-sm">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.6} />
+            <CheckCircleIcon className="h-5 w-5 shrink-0 text-accent" />
             <div>
               <p className="font-medium text-foreground">All caught up</p>
               <p className="mt-0.5 text-xs text-muted-foreground">
@@ -141,7 +141,7 @@ export function PendingDosesWidget() {
                     className="pressable relative inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground before:absolute before:-inset-1"
                     aria-label="Open patient doses"
                   >
-                    <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
+                    <ChevronRightIcon className="h-4 w-4" />
                   </Link>
                 </div>
               </div>

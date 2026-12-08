@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Clock3 } from "lucide-react";
+import { CheckCircleIcon, ClockIcon } from "@/components/icons/heroicons";
 import { useMemo, useState } from "react";
 import { ApiError } from "@/lib/api/client";
 import {
@@ -133,7 +133,7 @@ export function MarkDoseDialog({
                     : "border-border bg-background/50 hover:border-primary/40",
                 )}
               >
-                <CheckCircle2
+                <CheckCircleIcon
                   className={cn(
                     "h-5 w-5 shrink-0",
                     action === "TAKEN" ? "text-primary" : "text-muted-foreground",
@@ -156,7 +156,7 @@ export function MarkDoseDialog({
                     : "border-border bg-background/50 hover:border-warning/40",
                 )}
               >
-                <Clock3
+                <ClockIcon
                   className={cn(
                     "h-5 w-5 shrink-0",
                     action === "SKIPPED" ? "text-warning" : "text-muted-foreground",

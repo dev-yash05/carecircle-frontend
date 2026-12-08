@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, Building2, LogOut, ShieldCheck, UserCircle2 } from "lucide-react";
+import {
+  ArrowRightStartOnRectangleIcon,
+  BellIcon,
+  BuildingOffice2Icon,
+  ShieldCheckIcon,
+  UserCircleIcon,
+} from "@/components/icons/heroicons";
 import { useTheme } from "next-themes";
 import { logout } from "@/lib/api/auth";
 import { useAuthStore } from "@/lib/stores/authStore";
@@ -59,7 +65,7 @@ export default function SettingsPage() {
         <Card className="min-w-0 xl:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <UserCircle2 className="h-5 w-5 shrink-0 text-primary" />
+              <UserCircleIcon className="h-5 w-5 shrink-0 text-primary" />
               Account
             </CardTitle>
             <CardDescription>Profile information synced from Google sign-in.</CardDescription>
@@ -113,7 +119,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Bell className="h-5 w-5 text-primary" />
+              <BellIcon className="h-5 w-5 text-primary" />
               Preferences
             </CardTitle>
             <CardDescription>Customize the interface and alert behavior.</CardDescription>
@@ -180,7 +186,7 @@ export default function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Building2 className="h-5 w-5 text-primary" />
+                <BuildingOffice2Icon className="h-5 w-5 text-primary" />
                 Organization
               </CardTitle>
               <CardDescription>
@@ -193,7 +199,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Building2 className="h-5 w-5 text-primary" />
+              <BuildingOffice2Icon className="h-5 w-5 text-primary" />
               Organization
             </CardTitle>
             <CardDescription>Manage organization-level settings for your care team.</CardDescription>
@@ -222,7 +228,7 @@ export default function SettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ShieldCheck className="h-5 w-5 text-primary" />
+            <ShieldCheckIcon className="h-5 w-5 text-primary" />
             Security
           </CardTitle>
           <CardDescription>Protect your account and active sessions.</CardDescription>
@@ -232,7 +238,7 @@ export default function SettingsPage() {
             Signed in as <span className="font-medium text-foreground">{user?.email ?? "Unknown"}</span>
           </div>
           <Button variant="outline" className="w-full sm:w-auto" onClick={handleSignOut}>
-            <LogOut className="mr-2 h-4 w-4" />
+            <ArrowRightStartOnRectangleIcon className="mr-2 h-4 w-4" />
             Sign out of this session
           </Button>
         </CardContent>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AlertTriangle, X } from "lucide-react";
+import { ExclamationTriangleIcon, XMarkIcon } from "@/components/icons/heroicons";
 import { animateSpring, project, rubberband } from "@/lib/gestures";
 import { Button } from "@/components/ui/button";
 import { useDashboardStore } from "@/lib/stores/dashboardStore";
@@ -133,7 +133,7 @@ function SwipeableAnomalyRow({
     >
       <div className="flex min-w-0 flex-1 items-start gap-3">
         <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-destructive/15 text-destructive">
-          <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
+          <ExclamationTriangleIcon className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="break-words text-sm font-medium text-destructive">
@@ -155,7 +155,7 @@ function SwipeableAnomalyRow({
         onClick={() => onDismiss(id)}
         aria-label="Dismiss anomaly"
       >
-        <X className="h-4 w-4" strokeWidth={1.6} />
+        <XMarkIcon className="h-4 w-4" />
       </Button>
     </div>
   );

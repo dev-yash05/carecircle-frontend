@@ -1,6 +1,11 @@
 "use client";
 
-import { Building2, HeartPulse, Loader2, Users } from "lucide-react";
+import {
+  ArrowPathIcon,
+  BuildingOffice2Icon,
+  HeartPulseIcon,
+  UsersIcon,
+} from "@/components/icons/heroicons";
 import { useEffect, useState } from "react";
 import type { OrgSummary } from "@/lib/api/superadmin";
 import { useAllOrgs, useDeactivateOrg } from "@/lib/hooks/useSuperAdmin";
@@ -86,7 +91,7 @@ export function OrgGrid({ onTotalChange }: { onTotalChange?: (total: number) => 
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <Building2 className="h-5 w-5" />
+                      <BuildingOffice2Icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <p className="truncate text-[1.05rem] font-semibold text-foreground">{org.name}</p>
@@ -99,11 +104,11 @@ export function OrgGrid({ onTotalChange }: { onTotalChange?: (total: number) => 
 
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <p className="flex items-center gap-2">
-                    <Users className="h-4 w-4" />
+                    <UsersIcon className="h-4 w-4" />
                     {org.memberCount} members
                   </p>
                   <p className="flex items-center gap-2">
-                    <HeartPulse className="h-4 w-4" />
+                    <HeartPulseIcon className="h-4 w-4" />
                     {org.patientCount} patients
                   </p>
                   <p>Created {prettyDate(org.createdAt)}</p>
@@ -149,7 +154,7 @@ export function OrgGrid({ onTotalChange }: { onTotalChange?: (total: number) => 
           <DialogFooter>
             <Button variant="outline" onClick={() => setTarget(null)}>Cancel</Button>
             <Button variant="destructive" onClick={confirmDeactivate} disabled={deactivateMutation.isPending}>
-              {deactivateMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {deactivateMutation.isPending ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : null}
               {deactivateMutation.isPending ? "Deactivating..." : "Deactivate"}
             </Button>
           </DialogFooter>

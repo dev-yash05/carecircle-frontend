@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Trash2, UserCheck, UserPlus } from "lucide-react";
+import { CheckCircleIcon, TrashIcon, UserPlusIcon } from "@/components/icons/heroicons";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { ApiError } from "@/lib/api/client";
@@ -82,7 +82,7 @@ function AddMemberDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button>
-          <UserPlus className="mr-2 h-4 w-4" />
+          <UserPlusIcon className="mr-2 h-4 w-4" />
           Add member
         </Button>
       </DialogTrigger>
@@ -207,7 +207,7 @@ export default function TeamPage() {
 
       {!query.isLoading && (query.data?.length ?? 0) === 0 ? (
         <div className="rounded-xl border border-dashed p-12 text-center">
-          <UserCheck className="mx-auto h-8 w-8 text-muted-foreground" />
+          <CheckCircleIcon className="mx-auto h-8 w-8 text-muted-foreground" />
           <p className="mt-3 text-sm text-muted-foreground">No team members yet</p>
         </div>
       ) : null}
@@ -244,7 +244,7 @@ export default function TeamPage() {
                       aria-label="Remove member"
                       onClick={() => setRemoveTarget(member)}
                     >
-                      <Trash2 className="h-4 w-4 text-destructive" />
+                      <TrashIcon className="h-4 w-4 text-destructive" />
                     </Button>
                   ) : null}
                 </div>

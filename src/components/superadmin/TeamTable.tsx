@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, UserX } from "lucide-react";
+import { ArrowPathIcon, UserMinusIcon } from "@/components/icons/heroicons";
 import { useMemo, useState } from "react";
 import type { UserSummary } from "@/lib/api/superadmin";
 import { useAllUsers, useDeactivateUser } from "@/lib/hooks/useSuperAdmin";
@@ -165,7 +165,7 @@ export function TeamTable() {
                       <td className="px-4 py-3 text-right">
                         {canDeactivate ? (
                           <Button variant="ghost" size="icon" aria-label="Deactivate member" onClick={() => setTarget(user)}>
-                            <UserX className="h-4 w-4 text-destructive" />
+                            <UserMinusIcon className="h-4 w-4 text-destructive" />
                           </Button>
                         ) : null}
                       </td>
@@ -206,7 +206,7 @@ export function TeamTable() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setTarget(null)}>Cancel</Button>
             <Button variant="destructive" onClick={confirmDeactivate} disabled={deactivateMutation.isPending}>
-              {deactivateMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {deactivateMutation.isPending ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : null}
               {deactivateMutation.isPending ? "Deactivating..." : "Deactivate"}
             </Button>
           </DialogFooter>
