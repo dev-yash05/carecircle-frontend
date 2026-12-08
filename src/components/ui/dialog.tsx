@@ -184,7 +184,7 @@ const DialogContent = React.forwardRef<
     dragState.current.samples = [{ y: e.clientY, t: performance.now() }]
 
     try {
-      el.setPointerCapture(e.pointerId)
+      e.currentTarget.setPointerCapture(e.pointerId)
     } catch {
       // ignore if capture fails
     }
@@ -272,31 +272,33 @@ const DialogContent = React.forwardRef<
         ref={setRefs}
         role="dialog"
         aria-modal
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
         className={cn(
           "relative z-50 w-full max-h-[90dvh] overflow-y-auto overscroll-contain border border-border bg-card shadow-2xl",
-          "rounded-t-2xl px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-3",
+          "rounded-t-2xl px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-2",
           "sm:max-w-lg sm:rounded-2xl sm:p-6 sm:animate-fade-in",
           className
         )}
-        style={{ touchAction: "pan-x" }}
         {...props}
       >
-        {/* Mobile drag handle */}
+        {/* Mobile drag handle zone (1:1 vertical swipe-to-dismiss) */}
         <div
-          className="drag-handle mx-auto mb-3 h-1 w-9 rounded-full bg-muted-foreground/30 sm:hidden"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          style={{ touchAction: "none" }}
+          className="drag-handle -mx-5 -mt-2 mb-2 flex cursor-grab items-center justify-center py-3 active:cursor-grabbing sm:hidden"
           aria-hidden="true"
-        />
+        >
+          <div className="h-1 w-10 rounded-full bg-muted-foreground/35" />
+        </div>
 
         {children}
 
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="pressable relative sm:absolute right-4 top-4 hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 before:absolute before:-inset-1.5"
+          className="pressable absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 before:absolute before:-inset-1 sm:right-4 sm:top-4 sm:h-8 sm:w-8"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
