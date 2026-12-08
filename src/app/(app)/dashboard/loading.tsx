@@ -10,9 +10,9 @@ export default function DashboardLoading() {
 
       <Skeleton className="h-20 w-full rounded-xl" />
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Skeleton className="h-80 rounded-xl lg:col-span-2" />
-        <Skeleton className="h-80 rounded-xl lg:col-span-1" />
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Skeleton className="h-80 rounded-2xl lg:col-span-2" />
+        <Skeleton className="h-80 rounded-2xl lg:col-span-1" />
       </div>
     </div>
   );

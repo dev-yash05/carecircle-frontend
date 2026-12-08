@@ -164,9 +164,9 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
                 {group.doses.map((dose) => (
                   <Card key={dose.id} className={rowClassName(dose.status)}>
                     <CardHeader className="pb-2">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <CardTitle className="text-sm font-semibold text-foreground">
+                      <div className="flex min-w-0 items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <CardTitle className="break-words text-sm font-semibold text-foreground">
                             {dose.medicationName}
                           </CardTitle>
                           <p className="font-mono-meta mt-1 text-xs text-muted-foreground">
@@ -174,7 +174,7 @@ export function DoseTimeline({ patientId }: { patientId: string }) {
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-2">
                           <Badge variant={badgeVariant(dose.status)}>{dose.status}</Badge>
 
                           {dose.status === "PENDING" && canMark ? (

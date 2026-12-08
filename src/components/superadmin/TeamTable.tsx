@@ -129,15 +129,15 @@ export function TeamTable() {
                   return (
                     <tr key={user.id} className={!user.active ? "opacity-50" : undefined}>
                       <td className="px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          <Avatar>
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Avatar className="shrink-0">
                             {user.avatarUrl ? <AvatarImage src={user.avatarUrl} alt={user.name} /> : null}
                             <AvatarFallback>{initials(user.name)}</AvatarFallback>
                           </Avatar>
 
-                          <div>
-                            <p className="font-medium text-foreground">{user.name}</p>
-                            <p className="text-xs text-muted-foreground">{user.email}</p>
+                          <div className="min-w-0">
+                            <p className="max-w-[180px] truncate font-medium text-foreground sm:max-w-none">{user.name}</p>
+                            <p className="max-w-[180px] truncate text-xs text-muted-foreground sm:max-w-none">{user.email}</p>
                           </div>
                         </div>
                       </td>

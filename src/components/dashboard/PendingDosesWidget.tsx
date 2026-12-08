@@ -56,21 +56,21 @@ export function PendingDosesWidget() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-warning/12 text-warning">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-warning/12 text-warning">
             <Pill className="h-4 w-4" strokeWidth={1.75} />
           </span>
-          <div>
-            <CardTitle className="text-base font-semibold">Pending doses</CardTitle>
-            <p className="text-xs text-muted-foreground">
+          <div className="min-w-0">
+            <CardTitle className="truncate text-base font-semibold">Pending doses</CardTitle>
+            <p className="truncate text-xs text-muted-foreground">
               {pending.length > 0 ? `${pending.length} awaiting confirmation` : "Up to date"}
             </p>
           </div>
         </div>
         <Link
           href="/patients"
-          className="pressable rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/8"
+          className="pressable shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/8"
         >
           All patients
         </Link>
@@ -113,11 +113,11 @@ export function PendingDosesWidget() {
                 key={item.id}
                 className="flex items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/60 p-3.5 transition-colors duration-150 hover:border-foreground/15 hover:bg-secondary/40"
               >
-                <div className="flex min-w-0 items-center gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <span className="font-mono-meta shrink-0 rounded-lg bg-secondary px-2.5 py-1 text-xs font-medium text-foreground">
                     {formatTime(item.scheduledAt)}
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">
                       {item.medicationName}
                     </p>

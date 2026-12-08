@@ -55,26 +55,33 @@ export default function SettingsPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-3">
+        <Card className="min-w-0 xl:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <UserCircle2 className="h-5 w-5 text-primary" />
+              <UserCircle2 className="h-5 w-5 shrink-0 text-primary" />
               Account
             </CardTitle>
             <CardDescription>Profile information synced from Google sign-in.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
-            <div className="flex items-center gap-3">
-              <Avatar className="h-12 w-12">
-                <AvatarImage src={user?.avatarUrl ?? undefined} alt={user?.name ?? "User"} />
-                <AvatarFallback>{user?.name?.slice(0, 1).toUpperCase() ?? "U"}</AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="font-medium text-foreground">{user?.name ?? "Unknown user"}</p>
-                <p className="text-sm text-muted-foreground">{user?.email ?? "No email"}</p>
+            <div className="flex min-w-0 flex-wrap items-start justify-between gap-3 sm:flex-nowrap sm:items-center">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <Avatar className="h-11 w-11 shrink-0 sm:h-12 sm:w-12">
+                  <AvatarImage src={user?.avatarUrl ?? undefined} alt={user?.name ?? "User"} />
+                  <AvatarFallback>{user?.name?.slice(0, 1).toUpperCase() ?? "U"}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium text-foreground">{user?.name ?? "Unknown user"}</p>
+                  <p
+                    className="truncate text-sm text-muted-foreground"
+                    title={user?.email ?? undefined}
+                  >
+                    {user?.email ?? "No email"}
+                  </p>
+                </div>
               </div>
-              <Badge className="ml-auto" variant="secondary">
+              <Badge className="shrink-0" variant="secondary">
                 {user?.role ?? "VIEWER"}
               </Badge>
             </div>
@@ -82,7 +89,7 @@ export default function SettingsPage() {
             <Separator />
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="displayName">Display name</Label>
                 <Input
                   id="displayName"
@@ -91,7 +98,7 @@ export default function SettingsPage() {
                   placeholder="Your name"
                 />
               </div>
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" value={user?.email ?? ""} disabled />
               </div>
@@ -140,21 +147,23 @@ export default function SettingsPage() {
             </div>
 
             <div className="space-y-3 rounded-lg border p-3">
-              <label className="flex items-center gap-2 text-sm text-foreground">
+              <label className="flex items-start gap-2.5 text-sm text-foreground">
                 <input
                   type="checkbox"
+                  className="mt-1 shrink-0"
                   checked={emailAlerts}
                   onChange={(event) => setEmailAlerts(event.target.checked)}
                 />
-                Email me daily summaries
+                <span>Email me daily summaries</span>
               </label>
-              <label className="flex items-center gap-2 text-sm text-foreground">
+              <label className="flex items-start gap-2.5 text-sm text-foreground">
                 <input
                   type="checkbox"
+                  className="mt-1 shrink-0"
                   checked={criticalAlerts}
                   onChange={(event) => setCriticalAlerts(event.target.checked)}
                 />
-                Highlight critical anomalies first
+                <span>Highlight critical anomalies first</span>
               </label>
             </div>
 
@@ -190,11 +199,11 @@ export default function SettingsPage() {
             <CardDescription>Manage organization-level settings for your care team.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="orgId">Organization ID</Label>
               <Input id="orgId" value={user?.organizationId ?? "N/A"} disabled />
             </div>
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="defaultPage">Default landing page</Label>
               <Select
                 id="defaultPage"
@@ -219,10 +228,10 @@ export default function SettingsPage() {
           <CardDescription>Protect your account and active sessions.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm text-muted-foreground">
+          <div className="min-w-0 flex-1 text-sm text-muted-foreground" style={{ overflowWrap: "anywhere" }}>
             Signed in as <span className="font-medium text-foreground">{user?.email ?? "Unknown"}</span>
           </div>
-          <Button variant="outline" onClick={handleSignOut}>
+          <Button variant="outline" className="w-full sm:w-auto" onClick={handleSignOut}>
             <LogOut className="mr-2 h-4 w-4" />
             Sign out of this session
           </Button>

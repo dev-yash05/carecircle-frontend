@@ -33,7 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
 
-        <main className="mx-auto min-h-0 w-full max-w-screen-2xl flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-8">
+        <main className="mx-auto min-h-0 min-w-0 w-full max-w-screen-2xl flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-8">
           {children}
         </main>
 

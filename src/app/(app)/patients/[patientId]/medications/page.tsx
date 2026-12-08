@@ -47,7 +47,7 @@ export default function MedicationsPage({
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-foreground">Medication schedules</h2>
           <p className="text-sm text-muted-foreground">Manage active medication plans for this patient.</p>

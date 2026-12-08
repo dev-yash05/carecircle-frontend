@@ -76,7 +76,7 @@ export function OrgGrid({ onTotalChange }: { onTotalChange?: (total: number) => 
       ) : null}
 
       {!orgsQuery.isLoading && orgs.length > 0 ? (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4">
           {orgs.map((org) => (
             <Card key={org.id} className={[
               "h-full border-border/90",
@@ -84,12 +84,12 @@ export function OrgGrid({ onTotalChange }: { onTotalChange?: (total: number) => 
             ].join(" ")}>
               <CardContent className="space-y-4 p-5 pt-4 md:p-6 md:pt-5">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                       <Building2 className="h-5 w-5" />
                     </div>
-                    <div className="space-y-1">
-                      <p className="max-w-[220px] truncate text-[1.05rem] font-semibold text-foreground">{org.name}</p>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="truncate text-[1.05rem] font-semibold text-foreground">{org.name}</p>
                       {planBadge(org.plan)}
                     </div>
                   </div>

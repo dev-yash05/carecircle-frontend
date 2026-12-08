@@ -11,11 +11,11 @@ export default function PatientsLoading() {
         <Skeleton className="h-10 w-28" />
       </div>
 
-      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-11 w-full rounded-xl" />
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
         {Array.from({ length: 6 }).map((_, index) => (
-          <Skeleton key={index} className="h-44 rounded-xl" />
+          <Skeleton key={index} className="h-36 rounded-2xl" />
         ))}
       </div>
     </div>

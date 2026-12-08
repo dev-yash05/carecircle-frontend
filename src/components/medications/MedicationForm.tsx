@@ -117,8 +117,8 @@ export function MedicationForm({ onSubmit }: MedicationFormProps) {
         </div>
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+        <div className="min-w-0 space-y-2">
           <Label htmlFor="timezone">Timezone</Label>
           <Select
             id="timezone"
@@ -133,7 +133,7 @@ export function MedicationForm({ onSubmit }: MedicationFormProps) {
           {errors.timezone ? <p className="text-xs text-destructive">{errors.timezone.message}</p> : null}
         </div>
 
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <Label htmlFor="startDate">Start date</Label>
           <Input id="startDate" type="date" {...register("startDate")} />
           {errors.startDate ? <p className="text-xs text-destructive">{errors.startDate.message}</p> : null}
@@ -152,8 +152,8 @@ export function MedicationForm({ onSubmit }: MedicationFormProps) {
         {errors.instructions ? <p className="text-xs text-destructive">{errors.instructions.message}</p> : null}
       </div>
 
-      <div className="flex justify-end pt-2">
-        <Button type="submit" disabled={isSubmitting}>
+      <div className="sticky bottom-0 -mx-4 mt-2 border-t border-border/60 bg-card/95 px-4 pb-1 pt-3 backdrop-blur-sm sm:static sm:mx-0 sm:mt-0 sm:flex sm:justify-end sm:border-t-0 sm:bg-transparent sm:p-0 sm:pt-2">
+        <Button type="submit" className="w-full sm:w-auto" disabled={isSubmitting}>
           {isSubmitting ? "Saving..." : "Add medication"}
         </Button>
       </div>

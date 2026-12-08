@@ -64,8 +64,8 @@ export function PatientCard({ patient }: { patient: Patient }) {
           {visibleAllergies.length > 0 ? (
             <div className="flex flex-wrap gap-1.5 border-t border-border/60 pt-3">
               {visibleAllergies.map((allergy) => (
-                <Badge key={allergy} variant="warning">
-                  {allergy}
+                <Badge key={allergy} variant="warning" className="max-w-full" title={allergy}>
+                  <span className="truncate">{allergy}</span>
                 </Badge>
               ))}
               {overflow > 0 ? <Badge variant="outline">+{overflow}</Badge> : null}

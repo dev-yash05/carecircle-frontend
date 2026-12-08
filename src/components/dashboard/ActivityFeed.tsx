@@ -39,19 +39,19 @@ export function ActivityFeed() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/12 text-primary">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
             <Activity className="h-4 w-4" strokeWidth={1.75} />
           </span>
-          <div>
-            <CardTitle className="text-base font-semibold">Live activity</CardTitle>
-            <p className="text-xs text-muted-foreground">Real-time care feed</p>
+          <div className="min-w-0">
+            <CardTitle className="truncate text-base font-semibold">Live activity</CardTitle>
+            <p className="truncate text-xs text-muted-foreground">Real-time care feed</p>
           </div>
         </div>
         {activity.length > 0 ? (
           <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary"
             aria-label="Connected"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
@@ -85,14 +85,14 @@ export function ActivityFeed() {
                       : "border-border/80 bg-background/60",
                   ].join(" ")}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2.5">
-                      <span className="mt-0.5">{iconForType(item.type)}</span>
-                      <div>
-                        <p className="text-sm font-medium leading-snug text-foreground">
+                  <div className="flex min-w-0 items-start justify-between gap-3">
+                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                      <span className="mt-0.5 shrink-0">{iconForType(item.type)}</span>
+                      <div className="min-w-0 flex-1">
+                        <p className="break-words text-sm font-medium leading-snug text-foreground">
                           {item.label}
                         </p>
-                        <p className="mt-0.5 text-xs text-muted-foreground">
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
                           {item.patientName ?? "Unknown patient"}
                         </p>
                       </div>

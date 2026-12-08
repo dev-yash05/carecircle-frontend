@@ -65,7 +65,7 @@ export function PatientForm({
   const notesValue = watch("notes") ?? "";
 
   return (
-    <form className="mt-4 space-y-4" onSubmit={handleSubmit(async (values) => onSubmit(values))}>
+    <form className="mt-3 space-y-3 sm:mt-4 sm:space-y-4" onSubmit={handleSubmit(async (values) => onSubmit(values))}>
       <div className="space-y-1.5">
         <Label htmlFor="name">Full name</Label>
         <Input
@@ -77,7 +77,7 @@ export function PatientForm({
         {errors.name ? <p className="text-sm text-destructive">{errors.name.message}</p> : null}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
         <div className="min-w-0 space-y-1.5">
           <Label htmlFor="dateOfBirth">Date of birth</Label>
           <Input
@@ -136,22 +136,23 @@ export function PatientForm({
         <div className="flex items-center justify-between">
           <Label htmlFor="notes">Notes</Label>
           {notesValue.length > 1500 ? (
-            <span className="font-mono-meta text-xs text-muted-foreground">
+            <span className="font-mono-meta text-xs tabular-nums text-muted-foreground">
               {notesValue.length}/2000
             </span>
           ) : null}
         </div>
         <Textarea
           id="notes"
-          rows={3}
+          rows={2}
           maxLength={2000}
+          className="min-h-[68px] sm:min-h-[88px]"
           placeholder="Anything the care team should know"
           {...register("notes")}
         />
         {errors.notes ? <p className="text-sm text-destructive">{errors.notes.message}</p> : null}
       </div>
 
-      <div className="pt-1">
+      <div className="sticky bottom-0 -mx-4 mt-2 border-t border-border/60 bg-card/95 px-4 pb-1 pt-3 backdrop-blur-sm sm:static sm:mx-0 sm:mt-0 sm:border-t-0 sm:bg-transparent sm:p-0 sm:pt-1">
         <Button type="submit" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? "Saving..." : submitLabel}
         </Button>

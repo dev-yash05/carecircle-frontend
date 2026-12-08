@@ -131,12 +131,12 @@ function SwipeableAnomalyRow({
       style={{ touchAction: "pan-y" }}
       className="flex items-start justify-between gap-3 rounded-2xl border border-destructive/30 bg-destructive/8 px-4 py-3.5 shadow-sm"
     >
-      <div className="flex items-start gap-3">
+      <div className="flex min-w-0 flex-1 items-start gap-3">
         <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-destructive/15 text-destructive">
           <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
         </span>
-        <div>
-          <p className="text-sm font-medium text-destructive">
+        <div className="min-w-0 flex-1">
+          <p className="break-words text-sm font-medium text-destructive">
             {patientName} · {anomalyType}
           </p>
           <Link

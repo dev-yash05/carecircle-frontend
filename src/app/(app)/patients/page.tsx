@@ -64,7 +64,7 @@ export default function PatientsPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Patients
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm tabular-nums text-muted-foreground">
             {totalElements} {totalElements === 1 ? "patient" : "patients"} in this family circle
           </p>
         </div>
@@ -147,7 +147,7 @@ export default function PatientsPage() {
         </div>
       ) : null}
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/90 bg-card p-3">
+      <div className="flex items-center justify-between gap-2 rounded-2xl border border-border/90 bg-card p-3">
         <Button variant="outline" size="sm" onClick={() => setPage((prev) => Math.max(0, prev - 1))} disabled={page === 0}>
           Previous
         </Button>

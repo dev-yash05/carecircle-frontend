@@ -79,9 +79,9 @@ function LatestVitalsSummary({ patientId }: { patientId: string }) {
 
   return (
     <Card className="md:col-span-3">
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-row items-center justify-between gap-2">
         <CardTitle className="text-base">Latest vitals</CardTitle>
-        <Link href={`/patients/${patientId}/vitals`} className="text-xs text-primary hover:underline">
+        <Link href={`/patients/${patientId}/vitals`} className="shrink-0 text-xs text-primary hover:underline">
           All vitals →
         </Link>
       </CardHeader>
@@ -92,7 +92,7 @@ function LatestVitalsSummary({ patientId }: { patientId: string }) {
               <p className="text-xs text-muted-foreground">{label}</p>
               {latest ? (
                 <div className="mt-2 flex items-center gap-2">
-                  <p className={latest.isAnomalous ? "text-lg font-semibold text-destructive" : "text-lg font-semibold text-foreground"}>
+                  <p className={latest.isAnomalous ? "font-mono-meta text-lg font-semibold text-destructive" : "font-mono-meta text-lg font-semibold text-foreground"}>
                     {formatVitalValue(type, latest.readingValue)}
                   </p>
                   {latest.isAnomalous ? <Badge variant="destructive">!</Badge> : null}

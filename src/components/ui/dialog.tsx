@@ -258,7 +258,7 @@ const DialogContent = React.forwardRef<
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden sm:items-center sm:p-4">
       {/* Backdrop */}
       <div
         ref={backdropRef}
@@ -273,8 +273,8 @@ const DialogContent = React.forwardRef<
         role="dialog"
         aria-modal
         className={cn(
-          "relative z-50 w-full max-h-[90dvh] overflow-y-auto overscroll-contain border border-border bg-card shadow-2xl",
-          "rounded-t-2xl px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-2",
+          "relative z-50 w-full max-w-full min-w-0 max-h-[85dvh] overflow-y-auto overflow-x-hidden overscroll-contain border border-border bg-card shadow-2xl",
+          "rounded-t-2xl px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-2",
           "sm:max-w-lg sm:rounded-2xl sm:p-6 sm:animate-fade-in",
           className
         )}
@@ -287,7 +287,7 @@ const DialogContent = React.forwardRef<
           onPointerUp={onPointerEnd}
           onPointerCancel={onPointerEnd}
           style={{ touchAction: "none" }}
-          className="drag-handle -mx-5 -mt-2 mb-2 flex cursor-grab items-center justify-center py-3 active:cursor-grabbing sm:hidden"
+          className="drag-handle -mx-4 -mt-2 mb-2 flex cursor-grab items-center justify-center py-3 active:cursor-grabbing sm:hidden"
           aria-hidden="true"
         >
           <div className="h-1 w-10 rounded-full bg-muted-foreground/35" />
@@ -324,7 +324,7 @@ DialogContent.displayName = "DialogContent"
 
 function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("flex flex-col space-y-1.5 text-left", className)} {...props} />
+    <div className={cn("flex flex-col space-y-1.5 pr-9 text-left sm:pr-8", className)} {...props} />
   )
 }
 

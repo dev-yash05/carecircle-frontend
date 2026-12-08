@@ -108,7 +108,7 @@ export function RecordVitalForm({ onSubmit }: RecordVitalFormProps) {
 
       {type === "BLOOD_PRESSURE" ? (
         <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <Label htmlFor="systolic">Systolic ({VITAL_DEFAULT_UNITS.BLOOD_PRESSURE})</Label>
             <Input
               id="systolic"
@@ -120,7 +120,7 @@ export function RecordVitalForm({ onSubmit }: RecordVitalFormProps) {
               <p className="text-sm text-destructive">{readingErrors.systolic.message}</p>
             ) : null}
           </div>
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <Label htmlFor="diastolic">Diastolic ({VITAL_DEFAULT_UNITS.BLOOD_PRESSURE})</Label>
             <Input
               id="diastolic"

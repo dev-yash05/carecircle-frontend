@@ -32,14 +32,32 @@ export function Topbar() {
   const { setTheme, resolvedTheme } = useTheme();
   const user = useAuthStore((s) => s.user);
   const pathname = usePathname();
-
-  if (!user) return null;
-
   const { title, subtitle } = getPageMeta(pathname);
+
+  if (!user) {
+    return (
+      <header className="glass-chrome sticky top-0 z-20 border-b border-border/75 pt-[env(safe-area-inset-top,0px)]">
+        <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="h-8 w-8 shrink-0 animate-pulse rounded-full bg-muted lg:hidden" />
+            <div className="min-w-0">
+              <h1 className="truncate text-[15px] font-semibold tracking-tight text-foreground sm:text-base">
+                {title}
+              </h1>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <div className="h-9 w-9 animate-pulse rounded-xl bg-muted/60" />
+            <div className="h-9 w-9 animate-pulse rounded-xl bg-muted/60" />
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="glass-chrome sticky top-0 z-20 border-b border-border/75 pt-[env(safe-area-inset-top,0px)]">
-      <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-4 sm:h-16 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
           <Avatar className="h-8 w-8 ring-1 ring-border lg:hidden">
             <AvatarImage src={user.avatarUrl ?? undefined} alt={user.name} />
@@ -60,7 +78,7 @@ export function Topbar() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-1.5">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <span className="hidden pr-2 text-xs text-muted-foreground md:inline">
             {user.email}
           </span>

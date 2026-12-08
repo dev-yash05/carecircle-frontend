@@ -72,7 +72,7 @@ export function VitalsPanel({ patientId }: { patientId: string }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-foreground">Vitals</h2>
           <p className="text-sm text-muted-foreground">Track trends and anomalies over time.</p>
