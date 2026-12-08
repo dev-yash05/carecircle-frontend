@@ -24,7 +24,12 @@ const patientKeys = {
     [...patientKeys.details(), orgId, patientId] as const,
 };
 
-export function usePatients(orgId: string | undefined, page: number, size: number, search: string) {
+export function usePatients(
+  orgId: string | undefined,
+  page = 0,
+  size = 20,
+  search = "",
+) {
   return useQuery<PaginatedResponse<Patient>>({
     queryKey: orgId ? patientKeys.list(orgId, page, size, search) : [...patientKeys.lists(), "no-org"],
     queryFn: () => getPatients(orgId as string, page, size, search),
