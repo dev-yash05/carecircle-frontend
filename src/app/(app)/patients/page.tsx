@@ -77,7 +77,7 @@ export default function PatientsPage() {
                 Add patient
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-xl">
+            <DialogContent className="sm:max-w-xl">
               <DialogHeader>
                 <DialogTitle>Add a patient</DialogTitle>
                 <DialogDescription>

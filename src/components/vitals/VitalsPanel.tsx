@@ -83,7 +83,7 @@ export function VitalsPanel({ patientId }: { patientId: string }) {
             <DialogTrigger asChild>
               <Button>Record vital</Button>
             </DialogTrigger>
-            <DialogContent className="max-w-xl">
+            <DialogContent className="sm:max-w-xl">
               <DialogHeader>
                 <DialogTitle>Record a vital</DialogTitle>
                 <DialogDescription>Add a new reading for this patient.</DialogDescription>

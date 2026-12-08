@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { animateSpring, prefersReducedMotion, project, rubberband } from "@/lib/gestures"
 import { cn } from "@/lib/utils"
 
@@ -71,8 +72,13 @@ const DialogContent = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, children, ...props }, ref) => {
   const { open, setOpen } = useDialogContext()
+  const [mounted, setMounted] = React.useState(false)
   const panelRef = React.useRef<HTMLDivElement | null>(null)
   const backdropRef = React.useRef<HTMLDivElement | null>(null)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const dragState = React.useRef<{
     active: boolean
@@ -255,9 +261,9 @@ const DialogContent = React.forwardRef<
     }
   }
 
-  if (!open) return null
+  if (!open || !mounted) return null
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden sm:items-center sm:p-4">
       {/* Backdrop */}
       <div
@@ -317,7 +323,8 @@ const DialogContent = React.forwardRef<
           <span className="sr-only">Close</span>
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 })
 DialogContent.displayName = "DialogContent"

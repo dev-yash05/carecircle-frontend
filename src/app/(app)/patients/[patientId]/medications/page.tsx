@@ -59,7 +59,7 @@ export default function MedicationsPage({
               <DialogTrigger asChild>
                 <Button>Add medication</Button>
               </DialogTrigger>
-              <DialogContent className="max-w-xl">
+              <DialogContent className="sm:max-w-xl">
                 <DialogHeader>
                   <DialogTitle>Add medication schedule</DialogTitle>
                   <DialogDescription>
